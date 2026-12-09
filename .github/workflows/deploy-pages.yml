@@ -28,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: SITE_URL=https://vguimarp.github.io npm run build
+      - run: SITE_URL=https://meusdireitosclt.com.br npm run build
       - run: node scripts/check-build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
