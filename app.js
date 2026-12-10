@@ -1,30 +1,16 @@
-import { tools, toolBySlug } from './data/tools.js';
+import { toolBySlug } from './data/tools.js';
 import { calculate } from './lib/calculations.js';
 
 const $ = id => document.getElementById(id);
-const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const normalize = value => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-function card(tool) {
-  const article = document.createElement('article');
-  article.className = 'tool-card';
-  article.dataset.search = normalize(`${tool.name} ${tool.summary} ${tool.category}`);
-  article.innerHTML = `<span class="tool-icon" aria-hidden="true">${tool.icon}</span><div><span class="tag">${tool.category}</span><h3>${tool.name}</h3><p>${tool.summary}</p><a href="/ferramentas/${tool.slug}/">Abrir ferramenta <span aria-hidden="true">→</span></a></div>`;
-  return article;
-}
-
-function renderHome() {
-  const cards = $('cards');
-  if (!cards) return;
-  tools.forEach(tool => cards.append(card(tool)));
-  const search = $('search');
-  const empty = $('empty-search');
-  search?.addEventListener('input', () => {
+function homeSearch() {
+  const search = $('search'), cards = $('cards'), empty = $('empty-search');
+  if (!search || !cards) return;
+  search.addEventListener('input', () => {
+    const q = normalize(search.value.trim());
     let visible = 0;
-    for (const item of cards.children) {
-      const match = item.dataset.search.includes(normalize(search.value));
-      item.hidden = !match;
-      if (match) visible += 1;
-    }
+    for (const item of cards.children) { const ok = item.dataset.search.includes(q); item.hidden = !ok; if (ok) visible += 1; }
     empty.hidden = visible > 0;
   });
 }
@@ -35,18 +21,31 @@ function inputFor(field) {
     input = document.createElement('select');
     for (const [value, label] of field.options) input.add(new Option(label, value));
   } else if (field.type === 'textarea') {
-    input = document.createElement('textarea');
-    input.rows = 6;
-    input.placeholder = field.placeholder || '';
+    input = document.createElement('textarea'); input.rows = 6; input.placeholder = field.placeholder || '';
   } else {
-    input = document.createElement('input');
-    input.type = field.type;
-    if (field.type === 'number') input.step = 'any';
+    input = document.createElement('input'); input.type = field.type;
+    if (field.type === 'number') { input.step = 'any'; input.inputMode = 'decimal'; }
   }
-  input.id = `field-${field.id}`;
-  input.name = field.id;
-  input.required = !field.optional;
+  input.id = `field-${field.id}`; input.name = field.id; input.required = !field.optional;
   return input;
+}
+
+function renderResult(box, text) {
+  box.replaceChildren();
+  const lines = text.split('\n');
+  const rows = lines.filter(line => /^[^:]{2,80}: /.test(line));
+  if (rows.length < 2) { box.textContent = text; return; }
+  const table = document.createElement('table');
+  for (const line of lines) {
+    const tr = table.insertRow();
+    const i = line.indexOf(': ');
+    if (i < 0) { const td = tr.insertCell(); td.colSpan = 2; td.textContent = line; continue; }
+    const k = line.slice(0, i).trim(), v = line.slice(i + 2);
+    tr.insertCell().textContent = k; tr.insertCell().textContent = v;
+    if (/^Total|líquido|Valor de cada parcela|Adicional|Dias de aviso/i.test(k)) tr.className = 'strong';
+    if (v.trim().startsWith('-')) tr.className = 'minus';
+  }
+  box.append(table);
 }
 
 function renderTool() {
@@ -55,38 +54,35 @@ function renderTool() {
   const tool = toolBySlug(root.dataset.tool);
   if (!tool) return;
   const form = $('tool-form');
-  const fields = document.createElement('div');
-  fields.className = 'fields';
+  const fields = document.createElement('div'); fields.className = 'fields';
   for (const field of tool.fields) {
     const label = document.createElement('label');
     if (field.type === 'textarea') label.className = 'full';
-    const labelText = document.createElement('span');
-    labelText.textContent = `${field.label}${field.optional ? ' (opcional)' : ''}`;
-    label.append(labelText, inputFor(field));
-    fields.append(label);
+    const t = document.createElement('span');
+    t.textContent = `${field.label}${field.optional ? ' (opcional)' : ''}`;
+    label.append(t, inputFor(field)); fields.append(label);
   }
   const button = document.createElement('button');
-  button.className = 'primary';
-  button.type = 'submit';
-  button.textContent = tool.slug === 'uuid' ? 'Gerar UUID' : 'Calcular / converter';
+  button.className = 'primary'; button.type = 'submit';
+  button.textContent = tool.category === 'Trabalhista' ? 'Calcular agora' : tool.slug === 'uuid' ? 'Gerar UUID' : 'Calcular / converter';
   form.append(fields, button);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const result = $('result');
     try {
-      const values = Object.fromEntries(new FormData(form));
-      result.textContent = calculate(tool.slug, values);
+      const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, typeof v === 'string' ? v.replace(/\s/g, '').replace(/^(\d{1,3}(\.\d{3})+)(,\d+)?$/, m => m.replace(/\./g, '')).replace(',', '.') : v]));
+      for (const f of tool.fields) if (f.type !== 'number') values[f.id] = new FormData(form).get(f.id);
+      renderResult(result, calculate(tool.slug, values));
       result.className = 'result success';
     } catch (error) {
       result.textContent = error instanceof Error ? error.message : 'Não foi possível concluir.';
       result.className = 'result error';
     }
-    result.hidden = false;
-    result.focus();
+    result.hidden = false; result.focus();
   });
 }
 
-renderHome();
+homeSearch();
 renderTool();
 const year = $('year');
 if (year) year.textContent = String(new Date().getFullYear());

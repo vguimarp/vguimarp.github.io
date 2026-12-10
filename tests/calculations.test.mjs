@@ -4,7 +4,7 @@ import { calculate, calculators } from '../lib/calculations.js';
 
 test('todas as ferramentas publicadas têm cálculo', async () => {
   const { tools } = await import('../data/tools.js');
-  assert.equal(tools.length, 30);
+  assert.equal(tools.length, 38);
   for (const tool of tools) assert.equal(typeof calculators[tool.slug], 'function', tool.slug);
 });
 
@@ -75,4 +75,23 @@ test('13º, salário líquido e férias', () => {
   assert.match(calculate('decimo-terceiro',{salario:3000,meses:12,dependentes:0}),/1ª parcela.*1\.500,00/);
   assert.match(calculate('salario-liquido',{salario:3000}),/IRRF: -R\$\s0,00/);
   assert.throws(()=>calculate('ferias',{salario:3000,dias:30,vender:10}),/não podem passar de 30/);
+});
+
+test('rescisão sem justa causa com aviso indenizado projeta avos', () => {
+  const r = calculate('rescisao',{salario:3000,admissao:'2023-03-10',demissao:'2026-11-20',motivo:'sem_justa',aviso:'indenizado',vencidas:'nao'});
+  assert.match(r,/Aviso prévio indenizado \(39 dias\): R\$\s3\.900,00/);
+  assert.match(r,/13º proporcional \(12\/12\)/);
+  assert.match(r,/Férias proporcionais \(10\/12\)/);
+  assert.match(r,/Total líquido estimado: R\$\s11\.829,04/);
+  const j = calculate('rescisao',{salario:3000,admissao:'2023-03-10',demissao:'2026-11-20',motivo:'justa',aviso:'trabalhado',vencidas:'sim'});
+  assert.doesNotMatch(j,/13º/);
+});
+
+test('seguro-desemprego 2026, insalubridade e periculosidade', () => {
+  assert.match(calculate('seguro-desemprego',{salario1:3000,salario2:3000,salario3:3000,meses:20,solicitacao:1}),/2\.166,65[\s\S]*Número de parcelas: 4/);
+  assert.match(calculate('seguro-desemprego',{salario1:9000,salario2:9000,salario3:9000,meses:30,solicitacao:1}),/2\.518,65/);
+  assert.match(calculate('seguro-desemprego',{salario1:1621,salario2:1621,salario3:1621,meses:12,solicitacao:1}),/1\.621,00/);
+  assert.match(calculate('insalubridade',{grau:'maximo',base:'minimo'}),/648,40/);
+  assert.match(calculate('periculosidade',{salario:3000}),/900,00/);
+  assert.match(calculate('aviso-previo',{admissao:'2000-01-01',demissao:'2026-12-01'}),/Dias de aviso prévio: 90/);
 });

@@ -1,17 +1,18 @@
 import { access, readFile } from 'node:fs/promises';
-import { tools } from '../data/tools.js';
+import { tools, toolPath } from '../data/tools.js';
+import { artigos } from '../data/artigos.js';
 
 const failures = [];
-for (const tool of tools) {
-  const path = new URL(`../dist/ferramentas/${tool.slug}/index.html`, import.meta.url);
+const check = async (path, required) => {
   try {
-    await access(path);
-    const html = await readFile(path,'utf8');
-    for (const required of ['<title>','rel="canonical"','application/ld+json','id="tool-form"']) if (!html.includes(required)) failures.push(`${tool.slug}: ausente ${required}`);
-  } catch { failures.push(`${tool.slug}: página ausente`); }
-}
-for (const file of ['index.html','sitemap.xml','robots.txt','_headers']) {
-  try { await access(new URL(`../dist/${file}`,import.meta.url)); } catch { failures.push(`${file}: ausente`); }
+    const html = await readFile(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
+    for (const r of required) if (!html.includes(r)) failures.push(`${path}: ausente ${r}`);
+  } catch { failures.push(`${path}: página ausente`); }
+};
+for (const tool of tools) await check(toolPath(tool), ['<title>', 'rel="canonical"', 'application/ld+json', 'id="tool-form"']);
+for (const a of artigos) await check(`/artigos/${a.slug}/`, ['<title>', 'rel="canonical"', '"Article"']);
+for (const file of ['index.html', 'sitemap.xml', 'robots.txt', '404.html']) {
+  try { await access(new URL(`../dist/${file}`, import.meta.url)); } catch { failures.push(`${file}: ausente`); }
 }
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
-console.log(`Verificação estática aprovada: ${tools.length} páginas de ferramentas.`);
+console.log(`Verificação estática aprovada: ${tools.length} ferramentas e ${artigos.length} artigos.`);
