@@ -1,5 +1,76 @@
 // Artigos do blog — cada um mira uma busca comum no Google.
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const tabela13 = `<table><thead><tr><th>Meses trabalhados</th><th>Salário R$ 1.621</th><th>Salário R$ 2.000</th><th>Salário R$ 3.000</th></tr></thead><tbody>${Array.from({ length: 12 }, (_, i) => i + 1).map(m => `<tr><td>${m} ${m === 1 ? 'mês' : 'meses'}</td>${[1621, 2000, 3000].map(sal => `<td>${brl(sal / 12 * m)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
 export const artigos = [
+  {
+    slug: 'quanto-recebo-de-13-salario', titulo: 'Quanto recebo de 13º com 3, 4, 6 ou 8 meses de trabalho? Tabela 2026',
+    descricao: 'Veja quanto você recebe de 13º salário proporcional com 1 a 12 meses de trabalho, a regra dos 15 dias e como calcular pela data de admissão.',
+    calculadora: 'decimo-terceiro', data: '2026-12-10',
+    html: `<p>O 13º proporcional vale <strong>1/12 do salário para cada mês trabalhado</strong> no ano. Se você trabalhou <strong>15 dias ou mais</strong> em um mês, ele conta como mês inteiro (Lei 4.090/1962). Com menos de 15 dias, o mês não conta.</p>
+<h2>Tabela do 13º proporcional (valores brutos)</h2>${tabela13}
+<p>Os valores são brutos. O INSS e o IR são descontados na 2ª parcela. Médias de horas extras, adicional noturno e comissões aumentam o valor.</p>
+<h2>Como saber quantos meses contam</h2><p>Exemplo: admitido em <strong>10 de abril</strong>. Em abril foram 21 dias trabalhados, então o mês conta. De abril a dezembro são <strong>9/12</strong>. Se a admissão fosse em 20 de abril, seriam só 11 dias em abril, e o total cairia para 8/12.</p><p>Na calculadora, basta informar a data de admissão: ela conta os avos sozinha.</p>`,
+    faq: [['Quanto recebo de 13º com 6 meses de trabalho?', 'Metade do salário (6/12), em valores brutos. Com salário de R$ 2.000, são R$ 1.000 antes dos descontos de INSS e IR.'], ['Quem trabalhou 14 dias no mês ganha 1/12?', 'Não. É preciso ter trabalhado 15 dias ou mais no mês para contar 1/12.']]
+  },
+  {
+    slug: 'multa-40-fgts-como-calcular', titulo: 'Multa de 40% do FGTS: como calcular, quem tem direito e quando cai',
+    descricao: 'Aprenda a calcular a multa de 40% do FGTS, quem recebe (sem justa causa, rescisão indireta, experiência antecipada), a multa de 20% no acordo e como sacar.',
+    calculadora: 'fgts', data: '2026-12-10',
+    html: `<p>A multa rescisória do FGTS é paga pela empresa quando ela demite sem justa causa (art. 18, §1º, da Lei 8.036/1990). Ela vale <strong>40% de todos os depósitos</strong> feitos durante o contrato, com correção. O valor conta mesmo que você já tenha sacado parte do saldo, por exemplo no saque-aniversário.</p>
+<h2>Como calcular</h2><ol><li>Some todos os depósitos do contrato (consulte o extrato no app FGTS).</li><li>Some os depósitos do mês da rescisão: 8% sobre saldo de salário, 13º e aviso prévio indenizado.</li><li>Multiplique o total por 0,40 (ou por 0,20 no acordo).</li></ol><p>Exemplo: R$ 10.000 em depósitos → multa de <strong>R$ 4.000</strong>.</p>
+<h2>Quem tem direito</h2><table><thead><tr><th>Situação</th><th>Multa</th></tr></thead><tbody><tr><td>Demissão sem justa causa</td><td>40%</td></tr><tr><td>Rescisão indireta</td><td>40%</td></tr><tr><td>Experiência encerrada antes pela empresa</td><td>40%</td></tr><tr><td>Acordo (art. 484-A)</td><td>20%</td></tr><tr><td>Pedido de demissão, justa causa, fim normal da experiência</td><td>Não tem</td></tr></tbody></table>
+<h2>Quando a multa cai</h2><p>A empresa deve depositar a multa na sua conta do FGTS junto com o pagamento da rescisão, em até 10 dias após o fim do contrato. Depois que a empresa informa a demissão, o saque é pedido pelo aplicativo <strong>FGTS</strong>, com transferência para a sua conta bancária.</p>`,
+    faq: [['A multa de 40% é sobre o saldo que tenho hoje?', 'Não. É sobre todos os depósitos do contrato, corrigidos, mesmo os que você já sacou.'], ['Quem tem saque-aniversário recebe a multa?', 'Sim. A multa de 40% é liberada. Só o saldo da conta fica bloqueado.']]
+  },
+  {
+    slug: 'rescisao-contrato-de-experiencia', titulo: 'Rescisão do contrato de experiência: o que recebo em cada caso',
+    descricao: 'Fim do contrato de experiência ou rescisão antecipada pela empresa ou pelo empregado: veja as verbas, a indenização dos arts. 479 e 480 da CLT e o FGTS.',
+    calculadora: 'rescisao', data: '2026-12-10',
+    html: `<p>O contrato de experiência dura no máximo <strong>90 dias</strong>, e pode ser prorrogado uma única vez dentro desse limite (art. 445 da CLT). As verbas mudam conforme a forma de encerramento.</p>
+<h2>1. Fim normal do contrato</h2><p>Você recebe saldo de salário, 13º proporcional e férias proporcionais + 1/3, e pode sacar o FGTS. Não há aviso prévio nem multa de 40%.</p>
+<h2>2. Empresa encerra antes do prazo (art. 479)</h2><p>Além das verbas acima, a empresa paga uma <strong>indenização de metade dos salários</strong> que você receberia até o fim do contrato, mais a multa de 40% do FGTS. Se o contrato tiver cláusula de rescisão antecipada (art. 481), aplicam-se as regras do aviso prévio.</p>
+<h2>3. Empregado sai antes do prazo (art. 480)</h2><p>Você recebe saldo de salário, 13º e férias proporcionais. A empresa pode descontar os prejuízos que comprovar, até o valor que ela pagaria no art. 479, ou seja, metade dos dias restantes. O FGTS não pode ser sacado.</p>`,
+    faq: [['Quem sai na experiência tem direito a seguro-desemprego?', 'Só se tiver sido dispensado pela empresa e cumprir a carência mínima de meses trabalhados (12 meses na 1ª solicitação). Isso normalmente exige empregos anteriores.']]
+  },
+  {
+    slug: 'pedido-de-demissao-sem-aviso-previo', titulo: 'Pedido de demissão sem cumprir aviso prévio: o que recebo e o que é descontado',
+    descricao: 'Pediu demissão e não vai cumprir o aviso? Veja o desconto de até um salário (art. 487 da CLT), como pedir dispensa e o que você ainda recebe.',
+    calculadora: 'rescisao', data: '2026-12-10',
+    html: `<p>Quem pede demissão deve cumprir <strong>30 dias</strong> de aviso prévio. Se não cumprir e a empresa não dispensar, ela pode <strong>descontar um salário</strong> das verbas rescisórias (art. 487, §2º, da CLT).</p>
+<h2>O que você recebe mesmo sem cumprir o aviso</h2><ul><li>Saldo de salário</li><li>13º proporcional</li><li>Férias vencidas e proporcionais + 1/3</li></ul><p>Se o total das verbas for menor que o desconto, a rescisão pode zerar. O desconto, porém, não gera dívida acima do que você tem a receber.</p>
+<h2>Como evitar o desconto</h2><ul><li>Peça à empresa a <strong>dispensa do aviso por escrito</strong>.</li><li>Se já tem outro emprego, informe a data de início. Muitas empresas aceitam liberar.</li><li>Cumpra parte do aviso. O desconto passa a ser apenas dos dias que faltaram.</li></ul>`,
+    faq: [['Na experiência, quem pede demissão cumpre aviso?', 'Não há aviso no contrato de experiência sem cláusula assecuratória. Nesse caso vale a regra do art. 480 (indenização por prejuízo, limitada à metade dos dias restantes).']]
+  },
+  {
+    slug: 'ferias-vendendo-10-dias', titulo: 'Férias vendendo 10 dias: como calcular o abono pecuniário em 2026',
+    descricao: 'Vender 10 dias de férias vale a pena? Veja como calcular o abono pecuniário com 1/3, por que ele não tem INSS nem IR, e o prazo para pedir.',
+    calculadora: 'ferias', data: '2026-12-10',
+    html: `<p>O empregado pode converter <strong>1/3 das férias</strong> (até 10 dias, para quem tem 30) em dinheiro. É o <strong>abono pecuniário</strong> do art. 143 da CLT. O pedido deve ser feito até 15 dias antes do fim do período aquisitivo, e a empresa não pode recusar.</p>
+<h2>Exemplo com salário de R$ 3.000</h2><table><tbody><tr><td>20 dias de férias</td><td>R$ 2.000,00</td></tr><tr><td>1/3 sobre os 20 dias</td><td>R$ 666,67</td></tr><tr><td>10 dias vendidos</td><td>R$ 1.000,00</td></tr><tr><td>1/3 sobre os 10 dias</td><td>R$ 333,33</td></tr><tr><td>Total bruto</td><td>R$ 4.000,00</td></tr></tbody></table>
+<p>Só os 20 dias + 1/3 têm desconto de INSS e IR. O abono e o seu terço são <strong>isentos</strong>, por isso vender dias aumenta o valor líquido. Além disso, você trabalha os 10 dias vendidos e recebe o salário normal por eles.</p>`,
+    faq: [['A empresa pode obrigar a vender férias?', 'Não. O abono é uma escolha do empregado. Nas férias coletivas, a venda depende de acordo coletivo.']]
+  },
+  {
+    slug: 'rescisao-indireta', titulo: 'Rescisão indireta: quando o trabalhador pode "demitir" a empresa',
+    descricao: 'Rescisão indireta (art. 483 da CLT): motivos como atraso de salário e FGTS não depositado, como pedir e quais verbas recebe, iguais às da demissão sem justa causa.',
+    calculadora: 'rescisao', data: '2026-12-10',
+    html: `<p>A rescisão indireta é a "justa causa do empregador". Quando a empresa comete uma falta grave, o trabalhador pode encerrar o contrato e receber <strong>todos os direitos da demissão sem justa causa</strong> (art. 483 da CLT).</p>
+<h2>Motivos mais comuns</h2><ul><li>Atrasar salários repetidamente ou não depositar o FGTS.</li><li>Exigir serviços além das forças do empregado, proibidos por lei ou alheios ao contrato.</li><li>Tratar o empregado com rigor excessivo ou assédio.</li><li>Expor o empregado a perigo manifesto de mal considerável.</li><li>Reduzir o trabalho por peça ou tarefa de forma que afete muito o salário.</li></ul>
+<h2>Como pedir</h2><p>Em geral, a rescisão indireta é reconhecida em uma <strong>ação na Justiça do Trabalho</strong>. Reúna provas (extrato do FGTS, comprovantes de atraso, mensagens, testemunhas) e procure um advogado ou o sindicato. Nos casos de atraso de salário e falta de depósito do FGTS, o empregado pode se afastar enquanto o processo corre (art. 483, §3º).</p>
+<h2>O que recebe</h2><p>Saldo de salário, aviso prévio proporcional indenizado, 13º e férias proporcionais + 1/3, multa de 40% do FGTS, saque do FGTS e seguro-desemprego, se cumprir os requisitos.</p>`,
+    faq: [['Posso parar de trabalhar antes da decisão do juiz?', 'Nas hipóteses de atraso salarial e de falta de depósito do FGTS, a lei permite. Nos outros casos, o risco é o juiz não reconhecer a falta e converter em pedido de demissão. Consulte um advogado antes.']]
+  },
+  {
+    slug: 'insalubridade-sobre-salario-minimo', titulo: 'Insalubridade é sobre o salário mínimo? Base de cálculo, porcentagem e reflexos',
+    descricao: 'A insalubridade é calculada sobre o salário mínimo (R$ 1.621 em 2026) ou sobre o salário? Veja a regra, a Súmula Vinculante 4, os graus e se entra nas férias e no 13º.',
+    calculadora: 'insalubridade', data: '2026-12-10',
+    html: `<p><strong>Em regra, sim:</strong> o adicional de insalubridade é calculado sobre o <strong>salário mínimo</strong>, como diz o art. 192 da CLT. Em 2026 isso dá R$ 162,10 (grau mínimo, 10%), R$ 324,20 (grau médio, 20%) ou R$ 648,40 (grau máximo, 40%).</p>
+<h2>E a Súmula Vinculante 4?</h2><p>O STF decidiu que o salário mínimo não pode ser usado como indexador de vantagens. Mas também proibiu o Judiciário de trocar a base por conta própria. Enquanto não houver nova lei ou norma coletiva, continua valendo o salário mínimo.</p>
+<h2>Quando a base é maior</h2><p>Se a <strong>convenção ou o acordo coletivo</strong> da categoria, ou o seu contrato, preverem o cálculo sobre o salário base ou um piso maior, essa regra mais favorável prevalece. Confira a convenção do seu sindicato.</p>
+<h2>A insalubridade entra nas férias e no 13º?</h2><p>Sim. Pago com habitualidade, o adicional integra a remuneração para férias + 1/3, 13º salário, FGTS, aviso prévio e base das horas extras (Súmula 139 do TST).</p>`,
+    faq: [['Insalubridade tem desconto de INSS?', 'Sim. O adicional é parte do salário e tem desconto de INSS e de IR, além de gerar depósito de FGTS.']]
+  },
   {
     slug: 'tabela-inss-2026', titulo: 'Tabela INSS 2026: alíquotas, faixas e como calcular o desconto',
     descricao: 'Tabela do INSS 2026 para empregados: alíquotas de 7,5% a 14%, teto de R$ 8.475,55, desconto máximo de R$ 988,09 e exemplo de cálculo.',

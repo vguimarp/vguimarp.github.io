@@ -33,16 +33,17 @@ function inputFor(field) {
 function renderResult(box, text) {
   box.replaceChildren();
   const lines = text.split('\n');
-  const rows = lines.filter(line => /^[^:]{2,80}: /.test(line));
+  const rows = lines.filter(line => /^[^:]{2,90}: /.test(line));
   if (rows.length < 2) { box.textContent = text; return; }
   const table = document.createElement('table');
   for (const line of lines) {
     const tr = table.insertRow();
+    if (line.startsWith('§ ')) { const th = tr.insertCell(); th.colSpan = 2; th.textContent = line.slice(2); tr.className = 'head'; continue; }
     const i = line.indexOf(': ');
     if (i < 0) { const td = tr.insertCell(); td.colSpan = 2; td.textContent = line; continue; }
     const k = line.slice(0, i).trim(), v = line.slice(i + 2);
     tr.insertCell().textContent = k; tr.insertCell().textContent = v;
-    if (/^Total|líquido|Valor de cada parcela|Adicional|Dias de aviso/i.test(k)) tr.className = 'strong';
+    if (/^(Total|13º líquido|Salário líquido|Valor de cada parcela|Adicional|Dias de aviso)/i.test(k)) tr.className = 'strong';
     if (v.trim().startsWith('-')) tr.className = 'minus';
   }
   box.append(table);

@@ -72,9 +72,9 @@ test('folha 2026: INSS e IRRF conferem com exemplos publicados', async () => {
 });
 
 test('13º, salário líquido e férias', () => {
-  assert.match(calculate('decimo-terceiro',{salario:3000,meses:12,dependentes:0}),/1ª parcela.*1\.500,00/);
+  assert.match(calculate('decimo-terceiro',{salario:3000,referencia:'2026-12-31'}),/1ª parcela.*1\.500,00/);
   assert.match(calculate('salario-liquido',{salario:3000}),/IRRF: -R\$\s0,00/);
-  assert.throws(()=>calculate('ferias',{salario:3000,dias:30,vender:10}),/não podem passar de 30/);
+  assert.throws(()=>calculate('ferias',{salario:3000,dias:30,vender:10}),/não podem passar disso/);
 });
 
 test('rescisão sem justa causa com aviso indenizado projeta avos', () => {
@@ -83,8 +83,12 @@ test('rescisão sem justa causa com aviso indenizado projeta avos', () => {
   assert.match(r,/13º proporcional \(12\/12\)/);
   assert.match(r,/Férias proporcionais \(10\/12\)/);
   assert.match(r,/Total líquido estimado: R\$\s11\.829,04/);
-  const j = calculate('rescisao',{salario:3000,admissao:'2023-03-10',demissao:'2026-11-20',motivo:'justa',aviso:'trabalhado',vencidas:'sim'});
-  assert.doesNotMatch(j,/13º/);
+  const j = calculate('rescisao',{salario:3000,admissao:'2023-03-10',demissao:'2026-11-20',motivo:'justa',aviso:'trabalhado',vencidas:'1'});
+  assert.doesNotMatch(j,/13º proporcional/);
+  assert.match(j,/Férias vencidas: R\$\s3\.000,00/);
+  assert.match(calculate('rescisao',{salario:2000,admissao:'2026-09-01',demissao:'2026-10-15',motivo:'exp_empresa',fimExperiencia:'2026-11-29',vencidas:'0'}),/art\. 479[^\n]*1\.500,00/);
+  assert.match(calculate('decimo-terceiro',{salario:2400,admissao:'2026-04-10',referencia:'2026-12-31'}),/9\/12[\s\S]*1\.800,00/);
+  assert.match(calculate('ferias',{salario:3000,faltas:8}),/Dias de direito \(8 faltas\): 24/);
 });
 
 test('seguro-desemprego 2026, insalubridade e periculosidade', () => {

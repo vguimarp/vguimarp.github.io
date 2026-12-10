@@ -6,7 +6,7 @@ export const conteudo = {
     intro: 'Foi demitido, pediu demissão ou fez acordo? Informe o salário, as datas e o motivo da saída para ver uma estimativa de cada verba da rescisão: saldo de salário, aviso prévio, 13º, férias, FGTS e descontos.',
     secoes: [
       { h: 'O que entra no cálculo da rescisão', html: `<p>As <strong>verbas rescisórias</strong> são os valores que a empresa paga quando o contrato termina. Os principais são:</p><ul><li><strong>Saldo de salário:</strong> os dias trabalhados no mês da saída (salário ÷ 30 × dias).</li><li><strong>Aviso prévio indenizado:</strong> quando a empresa dispensa o cumprimento do aviso. São 30 dias + 3 por ano completo, até 90 dias (Lei 12.506/2011).</li><li><strong>13º salário proporcional:</strong> 1/12 do salário por mês trabalhado no ano. Mês com 15 dias ou mais conta inteiro.</li><li><strong>Férias proporcionais + 1/3:</strong> 1/12 por mês do período aquisitivo em andamento, com o terço constitucional.</li><li><strong>Férias vencidas + 1/3:</strong> se você completou 12 meses e não tirou férias.</li><li><strong>Multa de 40% do FGTS:</strong> depositada na sua conta do FGTS na demissão sem justa causa.</li></ul><p>O aviso prévio indenizado conta como tempo de serviço (art. 487, §1º, da CLT). Por isso ele pode aumentar os avos de 13º e de férias. A calculadora já faz essa projeção.</p>` },
-      { h: 'O que cada tipo de demissão recebe', html: `<table><thead><tr><th>Verba</th><th>Sem justa causa</th><th>Pedido de demissão</th><th>Acordo (art. 484-A)</th><th>Justa causa</th></tr></thead><tbody><tr><td>Saldo de salário</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr><tr><td>Aviso prévio</td><td>Indenizado ou trabalhado</td><td>Cumpre ou tem desconto</td><td>Metade, se indenizado</td><td>Não</td></tr><tr><td>13º proporcional</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr><tr><td>Férias proporcionais + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr><tr><td>Férias vencidas + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr><tr><td>Multa do FGTS</td><td>40%</td><td>Não</td><td>20%</td><td>Não</td></tr><tr><td>Saque do FGTS</td><td>Total</td><td>Não</td><td>Até 80%</td><td>Não</td></tr><tr><td>Seguro-desemprego</td><td>Sim, se cumprir os requisitos</td><td>Não</td><td>Não</td><td>Não</td></tr></tbody></table>` },
+      { h: 'O que cada tipo de demissão recebe', html: `<table><thead><tr><th>Verba</th><th>Sem justa causa</th><th>Pedido de demissão</th><th>Acordo (art. 484-A)</th><th>Justa causa</th></tr></thead><tbody><tr><td>Saldo de salário</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr><tr><td>Aviso prévio</td><td>Indenizado ou trabalhado</td><td>Cumpre ou tem desconto</td><td>Metade, se indenizado</td><td>Não</td></tr><tr><td>13º proporcional</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr><tr><td>Férias proporcionais + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr><tr><td>Férias vencidas + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr><tr><td>Multa do FGTS</td><td>40%</td><td>Não</td><td>20%</td><td>Não</td></tr><tr><td>Saque do FGTS</td><td>Total</td><td>Não</td><td>Até 80%</td><td>Não</td></tr><tr><td>Seguro-desemprego</td><td>Sim, se cumprir os requisitos</td><td>Não</td><td>Não</td><td>Não</td></tr></tbody></table><p>A <strong>rescisão indireta</strong> (falta grave da empresa, art. 483) dá os mesmos direitos da demissão sem justa causa. No <strong>contrato de experiência</strong>, o fim normal libera o FGTS sem multa. Se a empresa encerrar antes do prazo, paga metade dos dias restantes (art. 479) e a multa de 40%. No <strong>falecimento</strong>, os herdeiros recebem saldo de salário, 13º, férias com 1/3 e o FGTS.</p><p>Se a demissão sem justa causa acontecer nos <strong>30 dias anteriores à data-base</strong> da categoria, o trabalhador recebe uma indenização adicional de um salário (art. 9º da Lei 7.238/1984).</p>` },
       { h: 'Como calcular a rescisão: exemplo', html: `<p>Trabalhador com salário de <strong>R$ 3.000</strong>, admitido em 10/03/2023 e demitido sem justa causa em 20/11/2026, com aviso indenizado:</p><ul><li>Saldo de salário: 20 dias = R$ 2.000,00</li><li>Aviso prévio: 3 anos completos → 39 dias = R$ 3.900,00</li><li>Com a projeção do aviso, o contrato termina em 29/12/2026: 13º de 12/12 = R$ 3.000,00</li><li>Férias proporcionais: 10/12 = R$ 2.500,00 + 1/3 = R$ 833,33</li><li>INSS sobre saldo de salário e 13º (calculados separadamente): R$ 404,29</li></ul><p>Total líquido aproximado: <strong>R$ 11.829,04</strong>, além da multa de 40% sobre o saldo do FGTS. Aviso prévio indenizado e férias indenizadas não têm desconto de INSS nem de Imposto de Renda.</p>` },
       { h: 'Prazo para a empresa pagar a rescisão', html: `<p>Desde a Reforma Trabalhista (Lei 13.467/2017), a empresa tem <strong>10 dias corridos</strong> a partir do fim do contrato para pagar as verbas e entregar os documentos (art. 477, §6º, da CLT). Esse prazo vale para qualquer tipo de aviso. Se atrasar, a empresa deve pagar uma multa no valor de <strong>um salário</strong> ao trabalhador (art. 477, §8º).</p><p>Confira o Termo de Rescisão (TRCT) e o extrato do FGTS. Se encontrar diferença, procure o sindicato da categoria, um advogado trabalhista ou a Justiça do Trabalho. O prazo para reclamar é de até 2 anos após a saída.</p>` }
     ],
@@ -17,11 +17,11 @@ export const conteudo = {
       ['Aviso prévio indenizado tem desconto de INSS?', 'Pela posição predominante na Justiça (STJ), o aviso prévio indenizado não sofre desconto de INSS. Ele também é isento de Imposto de Renda.'],
       ['Quem tem saque-aniversário pode sacar o FGTS na demissão?', 'Quem optou pelo saque-aniversário recebe a multa de 40%, mas o saldo da conta fica bloqueado. A exceção é o valor que não estiver dado em garantia de antecipação.']
     ],
-    artigos: ['direitos-demissao-sem-justa-causa', 'direitos-pedido-de-demissao', 'prazo-pagamento-rescisao']
+    artigos: ['direitos-demissao-sem-justa-causa', 'direitos-pedido-de-demissao', 'rescisao-contrato-de-experiencia', 'pedido-de-demissao-sem-aviso-previo', 'rescisao-indireta', 'multa-40-fgts-como-calcular', 'prazo-pagamento-rescisao']
   },
 
   ferias: {
-    intro: 'Veja quanto você vai receber de férias: valor dos dias, 1/3 constitucional, venda de até 10 dias (abono pecuniário) e os descontos de INSS e Imposto de Renda pelas tabelas de 2026.',
+    intro: 'Calcule o valor líquido das suas férias com 1/3, venda de até 10 dias (abono), redução por faltas e médias de horas extras. Informe as datas para ver também as férias proporcionais acumuladas.',
     secoes: [
       { h: 'Como funcionam as férias na CLT', html: `<p>A cada 12 meses de trabalho (o <strong>período aquisitivo</strong>), o empregado ganha direito a 30 dias de férias (art. 130 da CLT). A empresa tem os 12 meses seguintes (o <strong>período concessivo</strong>) para concedê-las. Se não conceder, deve pagar as férias <strong>em dobro</strong> (art. 137).</p><p>As férias podem ser divididas em até <strong>3 períodos</strong>. Um deles precisa ter pelo menos 14 dias corridos, e os outros pelo menos 5 dias cada (art. 134, §1º). O pagamento deve ser feito até <strong>2 dias antes</strong> do início (art. 145).</p>` },
       { h: 'Como calcular as férias', html: `<ol><li>Divida o salário por 30 e multiplique pelos dias de férias.</li><li>Some <strong>1/3</strong> desse valor (art. 7º, XVII, da Constituição).</li><li>Desconte o INSS e o Imposto de Renda sobre férias + 1/3.</li><li>Se vender dias (abono pecuniário, art. 143), some o valor deles com 1/3. O abono é isento de INSS e de IR.</li></ol><p>Exemplo: salário de R$ 3.000 e 30 dias de férias = R$ 3.000 + R$ 1.000 (1/3) = R$ 4.000 brutos.</p>` },
@@ -32,11 +32,11 @@ export const conteudo = {
       ['Quando a empresa deve pagar as férias?', 'Até 2 dias antes do início das férias (art. 145 da CLT). O atraso pode gerar pagamento em dobro, conforme entendimento da Justiça do Trabalho.'],
       ['O 1/3 de férias tem desconto?', 'Sim. Férias gozadas + 1/3 têm desconto de INSS e IR. Já o abono pecuniário (dias vendidos) e as férias indenizadas na rescisão são isentos.']
     ],
-    artigos: ['tabela-inss-2026', 'tabela-imposto-de-renda-2026']
+    artigos: ['ferias-vendendo-10-dias', 'tabela-inss-2026', 'tabela-imposto-de-renda-2026']
   },
 
   'decimo-terceiro': {
-    intro: 'Calcule a primeira e a segunda parcela do 13º salário 2026 com os descontos de INSS e Imposto de Renda. Informe os meses trabalhados no ano para o 13º proporcional.',
+    intro: 'Informe o salário e a data de admissão: a calculadora conta os avos do 13º pela regra dos 15 dias e mostra a 1ª e a 2ª parcela já com os descontos de INSS e IR de 2026.',
     secoes: [
       { h: 'Datas de pagamento do 13º salário', html: `<p>O 13º é garantido pela Lei 4.090/1962 e pago em duas parcelas (Lei 4.749/1965):</p><ul><li><strong>1ª parcela:</strong> até <strong>30 de novembro</strong>. Equivale à metade do salário, sem descontos. Também pode ser paga junto com as férias, se o empregado pedir em janeiro.</li><li><strong>2ª parcela:</strong> até <strong>20 de dezembro</strong>. É a outra metade, com o desconto do INSS e do IR calculados sobre o 13º inteiro.</li></ul>` },
       { h: 'Como calcular o 13º proporcional', html: `<p>Divida o salário por 12 e multiplique pelos meses trabalhados no ano. O mês em que você trabalhou <strong>15 dias ou mais</strong> conta como mês inteiro. Médias de horas extras, adicional noturno e comissões também entram no 13º.</p><p>Exemplo: quem ganha R$ 2.400 e foi admitido em 10 de abril trabalhou 9 meses (abril conta, pois teve mais de 15 dias). O 13º bruto é R$ 2.400 ÷ 12 × 9 = <strong>R$ 1.800</strong>.</p>` },
@@ -47,7 +47,7 @@ export const conteudo = {
       ['Afastamento pelo INSS desconta do 13º?', 'Os meses de auxílio por incapacidade a partir do 16º dia são pagos pelo INSS como abono anual. Por isso a empresa paga o 13º proporcional ao período em que você trabalhou.'],
       ['A 1ª parcela tem desconto?', 'Não. A primeira parcela é paga sem descontos. INSS e IR são descontados na segunda parcela.']
     ],
-    artigos: ['tabela-inss-2026', 'tabela-imposto-de-renda-2026', 'salario-minimo-2026']
+    artigos: ['quanto-recebo-de-13-salario', 'tabela-inss-2026', 'tabela-imposto-de-renda-2026']
   },
 
   'salario-liquido': {
@@ -86,7 +86,7 @@ export const conteudo = {
       ['A multa de 40% é sobre o saldo atual?', 'A multa é calculada sobre todos os depósitos feitos durante o contrato, com correção, mesmo que você já tenha sacado parte do saldo.'],
       ['A empresa não depositou meu FGTS. O que fazer?', 'Consulte o extrato no app FGTS. Se faltarem depósitos, você pode denunciar ao Ministério do Trabalho ou cobrar na Justiça do Trabalho, inclusive com o contrato ainda em vigor.']
     ],
-    artigos: ['direitos-demissao-sem-justa-causa', 'prazo-pagamento-rescisao']
+    artigos: ['multa-40-fgts-como-calcular', 'direitos-demissao-sem-justa-causa', 'prazo-pagamento-rescisao']
   },
 
   'seguro-desemprego': {
@@ -138,7 +138,7 @@ export const conteudo = {
       ['Insalubridade entra no cálculo de férias e 13º?', 'Sim. O adicional pago com habitualidade integra a remuneração para férias, 13º, FGTS, horas extras e aviso prévio.'],
       ['Insalubridade dá direito à aposentadoria especial?', 'São coisas diferentes. A aposentadoria especial depende da exposição comprovada no PPP e de regras próprias do INSS. Receber o adicional não garante aposentadoria especial.']
     ],
-    artigos: ['insalubridade-e-periculosidade-diferencas']
+    artigos: ['insalubridade-sobre-salario-minimo', 'insalubridade-e-periculosidade-diferencas']
   },
 
   periculosidade: {
