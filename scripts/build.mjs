@@ -78,6 +78,7 @@ for (const [slug, [h, html]] of Object.entries(inst)) await page(`/${slug}/`, sh
 await writeFile(new URL('404.html', dist), shell({ title: `Página não encontrada | ${SITE}`, description: 'Página não encontrada.', path: '/404.html', body: `<main id="conteudo" class="wrap page"><h1>Página não encontrada</h1><p class="lead">Talvez você esteja procurando uma das <a href="/#calculadoras">calculadoras trabalhistas</a>.</p></main>` }));
 const today = new Date().toISOString().slice(0, 10);
 await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(p => `<url><loc>${origin}${p}</loc><lastmod>${today}</lastmod></url>`).join('')}</urlset>`);
+await writeFile(new URL('googleb7f30a7b90f3baef.html', dist), 'google-site-verification: googleb7f30a7b90f3baef.html');
 await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await writeFile(new URL('_headers', dist), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 console.log(`Build concluído: ${tools.length} ferramentas, ${artigos.length} artigos, ${urls.length} URLs indexáveis.`);
