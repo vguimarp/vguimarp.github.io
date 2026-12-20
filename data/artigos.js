@@ -14,7 +14,7 @@ export const artigos = [
     faq: [['Quanto recebo de 13º com 6 meses de trabalho?', 'Metade do salário (6/12), em valores brutos. Com salário de R$ 2.000, são R$ 1.000 antes dos descontos de INSS e IR.'], ['Quem trabalhou 14 dias no mês ganha 1/12?', 'Não. É preciso ter trabalhado 15 dias ou mais no mês para contar 1/12.']]
   },
   {
-    slug: 'multa-40-fgts-como-calcular', titulo: 'Multa de 40% do FGTS: como calcular, quem tem direito e quando cai',
+    slug: 'multa-40-fgts-como-calcular', titulo: 'Multa de 40% do FGTS: como calcular (com exemplo) e quem tem direito em 2026',
     descricao: 'Aprenda a calcular a multa de 40% do FGTS, quem recebe (sem justa causa, rescisão indireta, experiência antecipada), a multa de 20% no acordo e como sacar.',
     calculadora: 'fgts', data: '2026-12-10',
     html: `<p>A multa rescisória do FGTS é paga pela empresa quando ela demite sem justa causa (art. 18, §1º, da Lei 8.036/1990). Ela vale <strong>40% de todos os depósitos</strong> feitos durante o contrato, com correção. O valor conta mesmo que você já tenha sacado parte do saldo, por exemplo no saque-aniversário.</p>
@@ -34,7 +34,7 @@ export const artigos = [
     faq: [['Quem sai na experiência tem direito a seguro-desemprego?', 'Só se tiver sido dispensado pela empresa e cumprir a carência mínima de meses trabalhados (12 meses na 1ª solicitação). Isso normalmente exige empregos anteriores.']]
   },
   {
-    slug: 'pedido-de-demissao-sem-aviso-previo', titulo: 'Pedido de demissão sem cumprir aviso prévio: o que recebo e o que é descontado',
+    slug: 'pedido-de-demissao-sem-aviso-previo', titulo: 'Pedi demissão e não vou cumprir o aviso prévio: quanto é descontado em 2026?',
     descricao: 'Pediu demissão e não vai cumprir o aviso? Veja o desconto de até um salário (art. 487 da CLT), como pedir dispensa e o que você ainda recebe.',
     calculadora: 'rescisao', data: '2026-12-10',
     html: `<p>Quem pede demissão deve cumprir <strong>30 dias</strong> de aviso prévio. Se não cumprir e a empresa não dispensar, ela pode <strong>descontar um salário</strong> das verbas rescisórias (art. 487, §2º, da CLT).</p>
@@ -111,12 +111,24 @@ export const artigos = [
     faq: [['Qual será o salário mínimo em 2027?', 'R$ 1.743,00, a partir de 1º de janeiro de 2027, conforme confirmado pelo governo federal.'], ['Quanto é o dia de trabalho com o mínimo de 2027?', 'R$ 58,10 (R$ 1.743 ÷ 30).'], ['Quanto vale a hora do salário mínimo em 2027?', 'R$ 8,30 com o divisor 210. A partir de 16/12/2027, com a jornada de 40 horas, R$ 8,72.'], ['Quando recebo o salário mínimo novo?', 'No pagamento do salário de janeiro de 2027, feito até o 5º dia útil de fevereiro.']]
   },
   {
+    slug: 'fim-da-escala-6x1-escala-5x2', titulo: 'Fim da escala 6x1: o que muda com a escala 5x2 e a jornada de 42 horas',
+    descricao: 'A escala 6x1 acabou? Desde 16/12/2026 a jornada máxima é de 42 horas, com dois dias de descanso e sem redução de salário. Veja o que muda na folga, na hora extra e em 2027.',
+    calculadora: 'horas-extras', data: '2026-12-20',
+    html: `<p>A Emenda Constitucional 141/2026, promulgada em outubro, mudou a jornada de trabalho no Brasil. Desde <strong>16 de dezembro de 2026</strong>, a jornada máxima é de <strong>42 horas por semana</strong>, com <strong>dois dias de descanso semanal remunerado</strong>. Na prática, é o fim da escala 6x1 (seis dias de trabalho para um de folga) como regra geral.</p>
+<h2>O que muda, ponto a ponto</h2><table><thead><tr><th></th><th>Antes</th><th>Desde 16/12/2026</th><th>A partir de 16/12/2027</th></tr></thead><tbody><tr><td>Jornada máxima semanal</td><td>44 horas</td><td>42 horas</td><td>40 horas</td></tr><tr><td>Descanso semanal</td><td>1 dia</td><td>2 dias</td><td>2 dias</td></tr><tr><td>Divisor da hora</td><td>220</td><td>210</td><td>200</td></tr><tr><td>Salário mensal</td><td colspan="3">Não pode ser reduzido</td></tr></tbody></table>
+<h2>Meu salário vai diminuir?</h2><p>Não. A emenda proíbe reduzir o salário por causa da jornada menor, inclusive os pisos salariais. O que muda é o <strong>valor da hora</strong>: como o mesmo salário é dividido por menos horas, cada hora fica mais cara. Isso aumenta o valor da hora extra e do adicional noturno. Calcule o seu na <a href="/calculadora-valor-dia-hora-trabalhada/">calculadora do valor do dia e da hora</a>.</p>
+<h2>E a hora extra?</h2><p>Continua permitida, dentro dos limites da CLT, com adicional mínimo de 50%. Com o divisor 210, a hora extra fica cerca de 4,76% mais cara que antes. Veja exemplos em <a href="/artigos/jornada-42-horas-divisor-210/">Jornada de 42 horas e divisor 210</a>.</p>
+<h2>Quem trabalha em escala 12x36 ou turnos</h2><p>Escalas especiais, como a 12x36, e turnos ininterruptos de revezamento têm regras próprias na regulamentação da emenda. Se a sua convenção coletiva ou o seu contrato já prevê jornada menor ou condição mais favorável, ela continua valendo.</p>
+<h2>A empresa não mudou minha escala. E agora?</h2><p>Nos primeiros 90 dias de cada nova obrigação, a fiscalização do trabalho faz, em regra, uma visita de orientação antes de multar. Converse com o RH ou o sindicato da categoria. Horas além do novo limite devem ser pagas como extras.</p>`,
+    faq: [['A escala 6x1 foi proibida?', 'A emenda garante dois dias de descanso semanal remunerado e reduz a jornada máxima para 42 horas desde 16/12/2026, o que acaba com a 6x1 como regra geral. Regimes especiais têm regras próprias.'], ['Quando a jornada cai para 40 horas?', 'Em 16 de dezembro de 2027.'], ['O salário pode ser reduzido por causa da jornada menor?', 'Não. A emenda proíbe a redução do salário.'], ['Como fica o valor da minha hora?', 'Salário mensal ÷ 210 desde 16/12/2026. Por exemplo, R$ 2.100 ÷ 210 = R$ 10,00 por hora.']]
+  },
+  {
     slug: 'jornada-42-horas-divisor-210', titulo: 'Jornada de 42 horas e divisor 210: o que muda na hora extra e no salário',
     descricao: 'Desde 16/12/2026 a jornada máxima é de 42 horas semanais e o divisor da hora passou de 220 para 210. Veja quanto sobe a hora extra, exemplos de cálculo e o que vem em 2027.',
     calculadora: 'horas-extras', data: '2026-12-20',
     html: `<p>A Emenda Constitucional 141/2026 reduziu a jornada máxima de trabalho sem reduzir o salário. A mudança acontece em duas etapas:</p>
 <table><thead><tr><th>Período</th><th>Jornada máxima</th><th>Divisor da hora</th></tr></thead><tbody><tr><td>Até 15/12/2026</td><td>44 horas semanais</td><td>220</td></tr><tr><td>16/12/2026 a 15/12/2027</td><td>42 horas semanais</td><td>210</td></tr><tr><td>A partir de 16/12/2027</td><td>40 horas semanais</td><td>200</td></tr></tbody></table>
-<p>A emenda também garante dois dias de descanso semanal remunerado, o que substitui a antiga escala 6x1.</p>
+<p>A emenda também garante dois dias de descanso semanal remunerado, o que substitui a antiga escala 6x1. Veja tudo o que muda em <a href="/artigos/fim-da-escala-6x1-escala-5x2/">Fim da escala 6x1</a>.</p>
 <h2>O que é o divisor e por que ele importa</h2><p>O divisor é o número pelo qual se divide o salário mensal para chegar ao valor da hora. Ele é a base da hora extra, do adicional noturno e do desconto de horas não trabalhadas. Com o divisor menor, a mesma remuneração rende uma hora mais cara: a hora extra sobe cerca de <strong>4,76%</strong> na primeira etapa.</p>
 <h2>Exemplo de hora extra</h2><table><thead><tr><th>Salário de R$ 3.000</th><th>Divisor 220</th><th>Divisor 210</th></tr></thead><tbody><tr><td>Valor da hora</td><td>R$ 13,64</td><td>R$ 14,29</td></tr><tr><td>Hora extra 50%</td><td>R$ 20,45</td><td>R$ 21,43</td></tr><tr><td>20 horas extras a 50%</td><td>R$ 409,09</td><td>R$ 428,57</td></tr></tbody></table>
 <h2>Vale para todo mundo?</h2><p>Se lei, convenção ou acordo coletivo já prevê um divisor menor, ou se o seu contrato tem jornada menor que a máxima, continua valendo o divisor mais favorável ao empregado. Escalas especiais, como a 12x36, e turnos de revezamento têm regras próprias no decreto que regulamentou a emenda.</p>
@@ -124,14 +136,14 @@ export const artigos = [
     faq: [['Qual é o divisor da hora em 2027?', '210 até 15/12/2027, por causa da jornada de 42 horas. A partir de 16/12/2027, com a jornada de 40 horas, o divisor passa a 200.'], ['O salário diminui com a jornada menor?', 'Não. A emenda proíbe a redução do salário. O que muda é o valor da hora, que fica maior.'], ['Quanto sobe a hora extra com o divisor 210?', 'Cerca de 4,76% em relação ao divisor 220, mantidos o salário e o percentual do adicional.']]
   },
   {
-    slug: 'salario-minimo-2026', titulo: 'Salário mínimo 2026: R$ 1.621 — valor por dia, por hora e o que muda',
-    descricao: 'Salário mínimo 2026 é R$ 1.621,00. Veja o valor por dia e por hora, o líquido depois do INSS e os benefícios que mudam com o novo piso.',
+    slug: 'salario-minimo-2026', titulo: 'Salário mínimo 2026: R$ 1.621 — valor do dia (R$ 54,04), da hora e 40%',
+    descricao: 'Salário mínimo 2026: R$ 1.621. O dia trabalhado vale R$ 54,04 e a hora R$ 7,37 (R$ 7,72 desde 16/12 com o divisor 210). Veja 40%, 20% e 10% do mínimo e o líquido.',
     calculadora: 'salario-liquido', data: '2026-12-09',
     html: `<p>O salário mínimo nacional em 2026 é de <strong>R$ 1.621,00</strong>, em vigor desde 1º de janeiro.</p>
-<h2>Valores derivados do salário mínimo</h2><table><tbody><tr><td>Por mês</td><td>R$ 1.621,00</td></tr><tr><td>Por dia (÷ 30)</td><td>R$ 54,03</td></tr><tr><td>Por hora, divisor 220 (até 15/12/2026)</td><td>R$ 7,37</td></tr><tr><td>Por hora, divisor 210 (desde 16/12/2026)</td><td>R$ 7,72</td></tr><tr><td>Desconto do INSS (7,5%)</td><td>R$ 121,57</td></tr><tr><td>Líquido aproximado</td><td>R$ 1.499,43</td></tr></tbody></table>
+<h2>Valores derivados do salário mínimo</h2><table><tbody><tr><td>Por mês</td><td>R$ 1.621,00</td></tr><tr><td>Por dia (valor oficial do decreto)</td><td>R$ 54,04</td></tr><tr><td>Por hora, divisor 220 (até 15/12/2026)</td><td>R$ 7,37</td></tr><tr><td>Por hora, divisor 210 (desde 16/12/2026)</td><td>R$ 7,72</td></tr><tr><td>Desconto do INSS (7,5%)</td><td>R$ 121,57</td></tr><tr><td>Líquido aproximado</td><td>R$ 1.499,43</td></tr></tbody></table>
 <h2>O que muda com o novo mínimo</h2><ul><li><strong>Seguro-desemprego:</strong> nenhuma parcela pode ser menor que R$ 1.621.</li><li><strong>Insalubridade:</strong> o adicional de 10%, 20% ou 40% é calculado, em regra, sobre o salário mínimo (R$ 162,10, R$ 324,20 e R$ 648,40).</li><li><strong>Aposentadorias e benefícios do INSS:</strong> o piso passa a R$ 1.621.</li><li><strong>Primeira faixa do INSS:</strong> vai até R$ 1.621,00, com alíquota de 7,5%.</li></ul>
 <p>Os estados podem fixar pisos regionais maiores para algumas categorias, e as convenções coletivas também definem pisos salariais próprios.</p><p><strong>Em 2027 o salário mínimo passa a R$ 1.743.</strong> Veja os novos valores em <a href="/artigos/salario-minimo-2027/">Salário mínimo 2027</a>.</p>`,
-    faq: [['Qual o valor da hora do salário mínimo em 2026?', 'R$ 7,37 com o divisor 220, que valeu até 15/12/2026. Desde 16/12/2026, com a jornada de 42 horas e o divisor 210, a hora passou a R$ 7,72.']]
+    faq: [['Quanto é 40% do salário mínimo de 2026?', 'R$ 648,40. 20% são R$ 324,20 e 10% são R$ 162,10 — os valores da insalubridade em grau máximo, médio e mínimo.'], ['Qual o valor do dia trabalhado com o salário mínimo de 2026?', 'R$ 54,04, valor fixado no Decreto 12.797/2025.'], ['Qual o valor da hora do salário mínimo em 2026?', 'R$ 7,37 com o divisor 220, que valeu até 15/12/2026. Desde 16/12/2026, com a jornada de 42 horas e o divisor 210, a hora passou a R$ 7,72.']]
   },
   {
     slug: 'direitos-demissao-sem-justa-causa', titulo: 'Demissão sem justa causa: todos os seus direitos em 2026',
@@ -144,8 +156,8 @@ export const artigos = [
     faq: [['Demitido sem justa causa no contrato de experiência tem multa?', 'Se a empresa encerrar antes do prazo, deve pagar a indenização do art. 479 da CLT: metade dos salários que faltavam até o fim do contrato. O FGTS pode ser sacado com a multa de 40%.']]
   },
   {
-    slug: 'direitos-pedido-de-demissao', titulo: 'Pedi demissão: o que eu recebo? Direitos e cálculo em 2026',
-    descricao: 'Quem pede demissão recebe saldo de salário, 13º e férias proporcionais com 1/3. Veja o que você perde, como fica o aviso prévio e o FGTS.',
+    slug: 'direitos-pedido-de-demissao', titulo: 'Ao pedir demissão, quais são os direitos do empregado em 2026? Lista e cálculo',
+    descricao: 'Pediu demissão? Você recebe saldo de salário, 13º e férias proporcionais com 1/3, mas perde a multa de 40% e o seguro-desemprego. Veja a lista completa e calcule grátis.',
     calculadora: 'rescisao', data: '2026-12-09',
     html: `<p>Ao pedir demissão, você mantém parte dos direitos, mas abre mão de outros. Veja o resumo:</p>
 <h2>O que você recebe</h2><ul><li>Saldo de salário</li><li>13º salário proporcional</li><li>Férias vencidas (se houver) e proporcionais, com 1/3</li></ul>
