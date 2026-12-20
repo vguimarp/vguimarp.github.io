@@ -98,14 +98,40 @@ export const artigos = [
     faq: [['Quem ganha até R$ 5 mil precisa declarar Imposto de Renda?', 'A isenção vale para o imposto retido mensalmente. A obrigação de entregar a declaração anual segue as regras da Receita Federal de cada ano.'], ['Quanto deduz cada dependente?', 'R$ 189,59 por mês.']]
   },
   {
+    slug: 'salario-minimo-2027', titulo: 'Salário mínimo 2027: R$ 1.743 — valor por dia, por hora e quando começa',
+    descricao: 'O salário mínimo de 2027 será de R$ 1.743, alta de R$ 122 (7,52%). Veja o valor por dia, por hora com o divisor 210, a insalubridade e quando o novo valor cai na conta.',
+    calculadora: 'valor-dia-hora', data: '2026-12-20',
+    html: `<p>O governo federal confirmou que o salário mínimo nacional será de <strong>R$ 1.743,00</strong> a partir de 1º de janeiro de 2027. São R$ 122 a mais que os R$ 1.621 de 2026, um reajuste de cerca de 7,52%: a inflação medida pelo INPC mais um ganho real de 2,5%, ligado ao crescimento do PIB de 2025.</p>
+<p><strong>Atenção:</strong> o valor é oficializado por decreto presidencial, previsto para antes do Natal de 2026. Esta página será revisada quando o decreto for publicado.</p>
+<h2>Valores derivados do salário mínimo de 2027</h2><table><tbody><tr><td>Por mês</td><td>R$ 1.743,00</td></tr><tr><td>Por dia (÷ 30)</td><td>R$ 58,10</td></tr><tr><td>Por hora, divisor 210 (jornada de 42 h)</td><td>R$ 8,30</td></tr><tr><td>Por hora, divisor 200 (a partir de 16/12/2027)</td><td>R$ 8,72</td></tr></tbody></table>
+<h2>Quando o novo valor chega ao bolso</h2><p>O novo piso vale para o trabalho feito a partir de 1º de janeiro de 2027. Quem recebe por mês vê o aumento no salário de janeiro, pago até o 5º dia útil de fevereiro.</p>
+<h2>O que muda com o mínimo de 2027</h2><ul><li><strong>Insalubridade:</strong> calculada em regra sobre o salário mínimo, passa a R$ 174,30 (grau mínimo, 10%), R$ 348,60 (médio, 20%) e R$ 697,20 (máximo, 40%).</li><li><strong>Seguro-desemprego:</strong> nenhuma parcela pode ser menor que o salário mínimo.</li><li><strong>Aposentadorias e benefícios do INSS:</strong> o piso acompanha o novo mínimo.</li><li><strong>Tabelas do INSS e do IR:</strong> as faixas de 2027 dependem de atos próprios do governo. Até lá, as calculadoras deste site usam as tabelas de 2026.</li></ul>
+<h2>Jornada menor, hora mais cara</h2><p>Além do novo piso, desde 16/12/2026 a jornada máxima caiu de 44 para 42 horas semanais e o divisor da hora passou de 220 para 210. Por isso a hora do salário mínimo sobe mais que o próprio salário. Entenda em <a href="/artigos/jornada-42-horas-divisor-210/">Jornada de 42 horas e divisor 210</a>.</p>
+<p>Estados podem ter pisos regionais maiores, e convenções coletivas definem pisos por categoria.</p>`,
+    faq: [['Qual será o salário mínimo em 2027?', 'R$ 1.743,00, a partir de 1º de janeiro de 2027, conforme confirmado pelo governo federal.'], ['Quanto é o dia de trabalho com o mínimo de 2027?', 'R$ 58,10 (R$ 1.743 ÷ 30).'], ['Quanto vale a hora do salário mínimo em 2027?', 'R$ 8,30 com o divisor 210. A partir de 16/12/2027, com a jornada de 40 horas, R$ 8,72.'], ['Quando recebo o salário mínimo novo?', 'No pagamento do salário de janeiro de 2027, feito até o 5º dia útil de fevereiro.']]
+  },
+  {
+    slug: 'jornada-42-horas-divisor-210', titulo: 'Jornada de 42 horas e divisor 210: o que muda na hora extra e no salário',
+    descricao: 'Desde 16/12/2026 a jornada máxima é de 42 horas semanais e o divisor da hora passou de 220 para 210. Veja quanto sobe a hora extra, exemplos de cálculo e o que vem em 2027.',
+    calculadora: 'horas-extras', data: '2026-12-20',
+    html: `<p>A Emenda Constitucional 141/2026 reduziu a jornada máxima de trabalho sem reduzir o salário. A mudança acontece em duas etapas:</p>
+<table><thead><tr><th>Período</th><th>Jornada máxima</th><th>Divisor da hora</th></tr></thead><tbody><tr><td>Até 15/12/2026</td><td>44 horas semanais</td><td>220</td></tr><tr><td>16/12/2026 a 15/12/2027</td><td>42 horas semanais</td><td>210</td></tr><tr><td>A partir de 16/12/2027</td><td>40 horas semanais</td><td>200</td></tr></tbody></table>
+<p>A emenda também garante dois dias de descanso semanal remunerado, o que substitui a antiga escala 6x1.</p>
+<h2>O que é o divisor e por que ele importa</h2><p>O divisor é o número pelo qual se divide o salário mensal para chegar ao valor da hora. Ele é a base da hora extra, do adicional noturno e do desconto de horas não trabalhadas. Com o divisor menor, a mesma remuneração rende uma hora mais cara: a hora extra sobe cerca de <strong>4,76%</strong> na primeira etapa.</p>
+<h2>Exemplo de hora extra</h2><table><thead><tr><th>Salário de R$ 3.000</th><th>Divisor 220</th><th>Divisor 210</th></tr></thead><tbody><tr><td>Valor da hora</td><td>R$ 13,64</td><td>R$ 14,29</td></tr><tr><td>Hora extra 50%</td><td>R$ 20,45</td><td>R$ 21,43</td></tr><tr><td>20 horas extras a 50%</td><td>R$ 409,09</td><td>R$ 428,57</td></tr></tbody></table>
+<h2>Vale para todo mundo?</h2><p>Se lei, convenção ou acordo coletivo já prevê um divisor menor, ou se o seu contrato tem jornada menor que a máxima, continua valendo o divisor mais favorável ao empregado. Escalas especiais, como a 12x36, e turnos de revezamento têm regras próprias no decreto que regulamentou a emenda.</p>
+<h2>Dezembro de 2026 tem duas regras</h2><p>Até 15/12/2026 valia o limite de 44 horas; a partir de 16/12, o de 42 horas. Na folha de dezembro, horas extras feitas antes e depois dessa data podem ter valores de hora diferentes.</p>`,
+    faq: [['Qual é o divisor da hora em 2027?', '210 até 15/12/2027, por causa da jornada de 42 horas. A partir de 16/12/2027, com a jornada de 40 horas, o divisor passa a 200.'], ['O salário diminui com a jornada menor?', 'Não. A emenda proíbe a redução do salário. O que muda é o valor da hora, que fica maior.'], ['Quanto sobe a hora extra com o divisor 210?', 'Cerca de 4,76% em relação ao divisor 220, mantidos o salário e o percentual do adicional.']]
+  },
+  {
     slug: 'salario-minimo-2026', titulo: 'Salário mínimo 2026: R$ 1.621 — valor por dia, por hora e o que muda',
     descricao: 'Salário mínimo 2026 é R$ 1.621,00. Veja o valor por dia e por hora, o líquido depois do INSS e os benefícios que mudam com o novo piso.',
     calculadora: 'salario-liquido', data: '2026-12-09',
     html: `<p>O salário mínimo nacional em 2026 é de <strong>R$ 1.621,00</strong>, em vigor desde 1º de janeiro.</p>
-<h2>Valores derivados do salário mínimo</h2><table><tbody><tr><td>Por mês</td><td>R$ 1.621,00</td></tr><tr><td>Por dia (÷ 30)</td><td>R$ 54,03</td></tr><tr><td>Por hora (jornada de 220 h)</td><td>R$ 7,37</td></tr><tr><td>Desconto do INSS (7,5%)</td><td>R$ 121,57</td></tr><tr><td>Líquido aproximado</td><td>R$ 1.499,43</td></tr></tbody></table>
+<h2>Valores derivados do salário mínimo</h2><table><tbody><tr><td>Por mês</td><td>R$ 1.621,00</td></tr><tr><td>Por dia (÷ 30)</td><td>R$ 54,03</td></tr><tr><td>Por hora, divisor 220 (até 15/12/2026)</td><td>R$ 7,37</td></tr><tr><td>Por hora, divisor 210 (desde 16/12/2026)</td><td>R$ 7,72</td></tr><tr><td>Desconto do INSS (7,5%)</td><td>R$ 121,57</td></tr><tr><td>Líquido aproximado</td><td>R$ 1.499,43</td></tr></tbody></table>
 <h2>O que muda com o novo mínimo</h2><ul><li><strong>Seguro-desemprego:</strong> nenhuma parcela pode ser menor que R$ 1.621.</li><li><strong>Insalubridade:</strong> o adicional de 10%, 20% ou 40% é calculado, em regra, sobre o salário mínimo (R$ 162,10, R$ 324,20 e R$ 648,40).</li><li><strong>Aposentadorias e benefícios do INSS:</strong> o piso passa a R$ 1.621.</li><li><strong>Primeira faixa do INSS:</strong> vai até R$ 1.621,00, com alíquota de 7,5%.</li></ul>
-<p>Os estados podem fixar pisos regionais maiores para algumas categorias, e as convenções coletivas também definem pisos salariais próprios.</p>`,
-    faq: [['Qual o valor da hora do salário mínimo em 2026?', 'R$ 7,37, considerando uma jornada mensal de 220 horas.']]
+<p>Os estados podem fixar pisos regionais maiores para algumas categorias, e as convenções coletivas também definem pisos salariais próprios.</p><p><strong>Em 2027 o salário mínimo passa a R$ 1.743.</strong> Veja os novos valores em <a href="/artigos/salario-minimo-2027/">Salário mínimo 2027</a>.</p>`,
+    faq: [['Qual o valor da hora do salário mínimo em 2026?', 'R$ 7,37 com o divisor 220, que valeu até 15/12/2026. Desde 16/12/2026, com a jornada de 42 horas e o divisor 210, a hora passou a R$ 7,72.']]
   },
   {
     slug: 'direitos-demissao-sem-justa-causa', titulo: 'Demissão sem justa causa: todos os seus direitos em 2026',

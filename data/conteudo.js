@@ -63,17 +63,31 @@ export const conteudo = {
     artigos: ['tabela-inss-2026', 'tabela-imposto-de-renda-2026', 'salario-minimo-2026']
   },
 
+  'valor-dia-hora': {
+    intro: 'Calcule quanto vale um dia e uma hora de trabalho pelo salário mínimo de 2027 (R$ 1.743), pelo de 2026 ou pelo seu salário, com o divisor da nova jornada de 42 horas.',
+    secoes: [
+      { h: 'Como se calcula o valor do dia e da hora', html: `<p><strong>Valor do dia</strong> = salário mensal ÷ 30. A CLT considera o mês com 30 dias para o mensalista (art. 64), inclusive no saldo de salário da rescisão.</p><p><strong>Valor da hora</strong> = salário mensal ÷ divisor. Com a Emenda Constitucional 141/2026, a jornada máxima caiu de 44 para 42 horas semanais em 16/12/2026, e o divisor passou de 220 para <strong>210</strong>. Em 16/12/2027 a jornada cai para 40 horas e o divisor para 200.</p>` },
+      { h: 'Valores com o salário mínimo', html: `<table><thead><tr><th></th><th>2026 (R$ 1.621)</th><th>2027 (R$ 1.743)</th></tr></thead><tbody><tr><td>Por dia (÷ 30)</td><td>R$ 54,03</td><td>R$ 58,10</td></tr><tr><td>Por hora, divisor 220 (até 15/12/2026)</td><td>R$ 7,37</td><td>—</td></tr><tr><td>Por hora, divisor 210 (42 h)</td><td>R$ 7,72</td><td>R$ 8,30</td></tr><tr><td>Por hora, divisor 200 (40 h, a partir de 16/12/2027)</td><td>—</td><td>R$ 8,72</td></tr></tbody></table><p>O salário mínimo de R$ 1.743 vale a partir de 1º de janeiro de 2027, conforme confirmado pelo governo federal. O decreto que oficializa o valor estava previsto para antes do Natal de 2026.</p>` }
+    ],
+    faq: [
+      ['Qual o valor do dia de trabalho com o salário mínimo de 2027?', 'R$ 58,10 (R$ 1.743 ÷ 30).'],
+      ['Qual o valor da hora do salário mínimo em 2027?', 'R$ 8,30 com o divisor 210 da jornada de 42 horas. A partir de 16/12/2027, com a jornada de 40 horas, sobe para R$ 8,72.'],
+      ['A diária de um trabalhador avulso é calculada assim?', 'Não necessariamente. Diaristas e autônomos combinam o próprio valor. A conta salário ÷ 30 serve para quem tem salário mensal, por exemplo no desconto de faltas e no saldo de salário.']
+    ],
+    artigos: ['salario-minimo-2027', 'jornada-42-horas-divisor-210']
+  },
+
   'horas-extras': {
     intro: 'Calcule o valor das horas extras a 50% (dias úteis) e a 100% (domingos e feriados), e o reflexo no descanso semanal remunerado (DSR).',
     secoes: [
       { h: 'O que diz a lei sobre horas extras', html: `<ul><li>A Constituição garante adicional de <strong>no mínimo 50%</strong> sobre a hora normal (art. 7º, XVI).</li><li>O limite é de <strong>2 horas extras por dia</strong> (art. 59 da CLT).</li><li>O trabalho em domingos e feriados sem folga compensatória é pago em <strong>dobro (100%)</strong>, conforme a Lei 605/1949 e a Súmula 146 do TST.</li><li>As horas extras habituais refletem no DSR (Súmula 172 do TST), nas férias, no 13º, no FGTS e no aviso prévio.</li><li>A convenção coletiva da sua categoria pode prever percentuais maiores.</li></ul>` },
-      { h: 'Fórmula da hora extra', html: `<p><strong>Valor da hora</strong> = salário ÷ jornada mensal (220 h para 44 h semanais; 200 h para 40 h semanais).<br><strong>Hora extra 50%</strong> = valor da hora × 1,5.<br><strong>DSR</strong> = (total de horas extras ÷ dias úteis) × domingos e feriados.</p><p>Exemplo: salário de R$ 2.200 ÷ 220 = R$ 10,00 por hora. A hora extra a 50% vale R$ 15,00. Dez horas extras somam R$ 150,00, mais o reflexo no DSR.</p>` }
+      { h: 'Fórmula da hora extra', html: `<p><strong>Valor da hora</strong> = salário ÷ divisor da jornada. Desde 16/12/2026 a jornada máxima é de 42 h semanais e o divisor é <strong>210</strong> (até 15/12/2026 era 220; a partir de 16/12/2027 será 200), conforme a EC 141/2026 e o decreto que a regulamentou.<br><strong>Hora extra 50%</strong> = valor da hora × 1,5.<br><strong>DSR</strong> = (total de horas extras ÷ dias úteis) × domingos e feriados.</p><p>Exemplo: salário de R$ 2.100 ÷ 210 = R$ 10,00 por hora. A hora extra a 50% vale R$ 15,00. Dez horas extras somam R$ 150,00, mais o reflexo no DSR. Se a sua convenção coletiva ou o seu contrato prevê um divisor menor, vale o mais favorável a você.</p>` }
     ],
     faq: [
       ['Banco de horas pode substituir o pagamento?', 'Sim, se houver acordo individual escrito (compensação em até 6 meses) ou acordo/convenção coletiva (até 1 ano). Horas não compensadas devem ser pagas como extras na rescisão.'],
       ['Cargo de confiança recebe hora extra?', 'Gerentes com poder de gestão e gratificação de pelo menos 40% ficam fora do controle de jornada (art. 62, II, da CLT) e, em regra, não recebem horas extras.']
     ],
-    artigos: ['direitos-demissao-sem-justa-causa']
+    artigos: ['jornada-42-horas-divisor-210', 'direitos-demissao-sem-justa-causa']
   },
 
   fgts: {

@@ -4,7 +4,7 @@ import { calculate, calculators } from '../lib/calculations.js';
 
 test('todas as ferramentas publicadas têm cálculo', async () => {
   const { tools } = await import('../data/tools.js');
-  assert.equal(tools.length, 38);
+  assert.equal(tools.length, 39);
   for (const tool of tools) assert.equal(typeof calculators[tool.slug], 'function', tool.slug);
 });
 
@@ -98,4 +98,15 @@ test('seguro-desemprego 2026, insalubridade e periculosidade', () => {
   assert.match(calculate('insalubridade',{grau:'maximo',base:'minimo'}),/648,40/);
   assert.match(calculate('periculosidade',{salario:3000}),/900,00/);
   assert.match(calculate('aviso-previo',{admissao:'2000-01-01',demissao:'2026-12-01'}),/Dias de aviso prévio: 90/);
+});
+
+test('valor do dia e da hora: mínimo 2027 e divisor 210', () => {
+  const r = calculate('valor-dia-hora',{base:'2027',divisor:'210',dias:3});
+  assert.match(r,/Valor do dia \(salário ÷ 30\): R\$\s58,10/);
+  assert.match(r,/Valor da hora \(salário ÷ 210\): R\$\s8,30/);
+  assert.match(r,/Total por 3 dias: R\$\s174,30/);
+  assert.match(calculate('valor-dia-hora',{base:'2027',divisor:'200'}),/8,72/);
+  assert.match(calculate('valor-dia-hora',{base:'2026',divisor:'220'}),/7,37/);
+  assert.match(calculate('valor-dia-hora',{base:'outro',salario:2100,divisor:'210'}),/Valor da hora \(salário ÷ 210\): R\$\s10,00/);
+  assert.match(calculate('horas-extras',{salario:2100,horas50:10}),/Valor da hora normal: R\$\s10,00/);
 });
