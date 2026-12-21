@@ -8,13 +8,10 @@ import { artigos } from '../data/artigos.js';
 const dist = new URL('../dist/', import.meta.url);
 const origin = process.env.SITE_URL || 'https://meusdireitosclt.com.br';
 const SITE = 'Meus Direitos CLT';
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const hoje = new Date();
-const ATUALIZADO = `${MESES[hoje.getMonth()]} de ${hoje.getFullYear()}`;
 // Data da última revisão do conteúdo e das regras das calculadoras (mude ao revisar).
 const CALC_REVISAO = '2026-12-21';
 const dataBR = iso => iso.split('-').reverse().join('/');
-const REGRAS = `INSS: tabela ${TABELA_INSS_ANO} · IR: Lei 15.270/2025 (isenção até R$ 5 mil) · salário mínimo ${money(minimoVigente())} · jornada de 42 h (divisor 210)`;
+const REGRAS = `INSS: tabela ${TABELA_INSS_ANO} · IR: Lei 15.270/2025 (isenção até R$ 5 mil) · salário mínimo ${money(minimoVigente())}`;
 const LEIS = {
   clt: ['CLT (Decreto-Lei 5.452/1943)', 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm'],
   cf: ['Constituição Federal, art. 7º', 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'],
@@ -60,21 +57,89 @@ const toolBy = slug => tools.find(t => t.slug === slug);
 
 const nav = `<nav aria-label="Principal"><a href="/#calculadoras">Calculadoras</a><a href="/artigos/">Artigos</a><a href="/tabelas/">Tabelas</a><a href="/sobre/">Sobre</a></nav>`;
 const shell = ({ title, description, path, body, schema = '', type = 'website', robots = '' }) => `<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b5d3b"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${robots ? `<meta name="robots" content="${robots}">` : `<link rel="canonical" href="${origin}${path}">`}<meta property="og:type" content="${type}"><meta property="og:site_name" content="${SITE}"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}${OG}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b5d3b'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3E%E2%9A%96%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/style.css?v=${V}"><meta name="google-adsense-account" content="ca-pub-1894514264250391"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1894514264250391" crossorigin="anonymous"></script>${schema}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap top"><a class="brand" href="/"><span class="logo" aria-hidden="true">⚖</span><span>Meus Direitos <span class="accent">CLT</span></span></a>${nav}</div></header>${body}<footer class="site-footer"><div class="wrap foot-grid"><div><strong>${SITE}</strong><p>Calculadoras trabalhistas gratuitas, atualizadas com as tabelas oficiais vigentes e as regras da CLT. Os resultados são estimativas e não substituem a orientação de um advogado, contador ou do sindicato da sua categoria.</p></div><div><strong>Calculadoras</strong>${cltTools.slice(0, 6).map(t => `<a href="${toolPath(t)}">${t.short}</a>`).join('')}</div><div><strong>Institucional</strong><a href="/sobre/">Sobre</a><a href="/artigos/">Artigos</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/contato/">Contato</a></div></div><div class="wrap copy">© <span id="year">2026</span> ${SITE} · Atualizado em ${ATUALIZADO}</div></footer><script type="module" src="/app.js?v=${V}"></script></body></html>`;
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b5d3b"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${robots ? `<meta name="robots" content="${robots}">` : `<link rel="canonical" href="${origin}${path}">`}<meta property="og:type" content="${type}"><meta property="og:site_name" content="${SITE}"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}${OG}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b5d3b'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3E%E2%9A%96%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/style.css?v=${V}"><meta name="google-adsense-account" content="ca-pub-1894514264250391"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1894514264250391" crossorigin="anonymous"></script>${schema}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap top"><a class="brand" href="/"><span class="logo" aria-hidden="true">⚖</span><span>Meus Direitos <span class="accent">CLT</span></span></a>${nav}</div></header>${body}<footer class="site-footer"><div class="wrap foot-grid"><div><strong>${SITE}</strong><p>Calculadoras trabalhistas gratuitas, atualizadas com as tabelas oficiais vigentes e as regras da CLT. Os resultados são estimativas e não substituem a orientação de um advogado, contador ou do sindicato da sua categoria.</p></div><div><strong>Calculadoras</strong>${cltTools.slice(0, 6).map(t => `<a href="${toolPath(t)}">${t.short}</a>`).join('')}</div><div><strong>Institucional</strong><a href="/sobre/">Sobre</a><a href="/artigos/">Artigos</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/contato/">Contato</a></div></div><div class="wrap copy">© <span id="year">2026</span> ${SITE}</div></footer><script type="module" src="/app.js?v=${V}"></script></body></html>`;
 
-const card = t => `<a class="tool-card" href="${toolPath(t)}" data-search="${esc((t.name + ' ' + t.summary).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())}"><span class="tool-icon" aria-hidden="true">${t.icon}</span><span><strong>${esc(t.short || t.name)}</strong><small>${esc(t.summary)}</small></span></a>`;
+const groups = {
+  'Saída do emprego': {
+    rescisao: ['Veja as verbas, os descontos e a multa do FGTS.', 'acerto demissão desligamento justa causa pedido de demissao'],
+    'rescisao-domestica': ['Confira as verbas do emprego doméstico.', 'diarista cuidadora babá empregada esocial acerto demissao domestico'],
+    'aviso-previo': ['Calcule os dias de aviso e a data de saída.', 'demissão projeção indenizado'],
+    fgts: ['Estime o saldo e a multa sobre os depósitos.', 'fundo de garantia demissão 40%'],
+    'seguro-desemprego': ['Estime o valor e o número de parcelas.', 'desempregado demissão benefício']
+  },
+  'Salário e descontos': {
+    'salario-liquido': ['Veja quanto sobra depois dos descontos.', 'holerite contracheque quanto vou receber imposto de renda irrf'],
+    'salario-bruto': ['Parta do líquido desejado para encontrar o bruto.', 'inverso reverso holerite'],
+    inss: ['Confira o desconto por faixa de contribuição.', 'previdência holerite desconto salário']
+  },
+  'Férias e 13º': {
+    ferias: ['Inclua o terço de férias e os dias vendidos.', 'vender abono pecuniário descanso'],
+    'decimo-terceiro': ['Confira as duas parcelas e os descontos.', 'décimo terceiro 13 13º natal gratificação']
+  },
+  'Horas e adicionais': {
+    'horas-extras': ['Estime as horas a 50% ou 100% e o reflexo no descanso.', 'hora extra he dsr'],
+    'valor-dia-hora': ['Converta o salário mensal em valor por dia ou hora.', 'diária jornada divisor'],
+    'adicional-noturno': ['Calcule o adicional pelas horas à noite.', 'noturna madrugada noite'],
+    insalubridade: ['Compare os graus mínimo, médio e máximo.', 'insalubre adicional risco'],
+    periculosidade: ['Estime o adicional a partir do salário-base.', 'perigoso risco adicional']
+  }
+};
+const topics = new Map(Object.entries(groups).flatMap(([group, entries]) =>
+  Object.entries(entries).map(([slug, [summary, aliases]]) => [slug, {group, summary, aliases}])));
+const paths = {
+  rescisao:'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4',
+  'rescisao-domestica':'M2 11l10-8 10 8 M5 9v12h14V9 M10 21v-7h4v7',
+  ferias:'M3 12a9 9 0 0 1 18 0H3 M12 3c-5 5-5 9-5 9m5-9c5 5 5 9 5 9 M12 12v7a2 2 0 0 1-4 0 M12 1v2',
+  'decimo-terceiro':'M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C3 9 5 1 9 4q2 1 3 5c9 0 7-8 3-5q-2 1-3 5',
+  'salario-liquido':'M20 8H5a2 2 0 0 1 0-4h13v4 M3 6v12a2 2 0 0 0 2 2h15V8 M21 12h-5a2 2 0 0 0 0 4h5z',
+  'salario-bruto':'M3 19h18 M5 15l5-5 4 4 6-8 M14 6h6v6',
+  inss:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5',
+  'horas-extras':'M21 12a9 9 0 1 1-9-9 M12 7v5l3 2 M19 2v6 M16 5h6',
+  'valor-dia-hora':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2',
+  'aviso-previo':'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M9 15l2 2 4-4',
+  fgts:'M3 8l9-5 9 5H3 M6 11v6 M12 11v6 M18 11v6 M3 20h18',
+  'seguro-desemprego':'M3 7h18v13H3z M8 7V4h8v3 M3 12q9 4 18 0 M12 13v3',
+  'adicional-noturno':'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z M18 3v6 M15 6h6',
+  insalubridade:'M12 3L2 21h20z M12 10v4 M12 17v.5',
+  periculosidade:'M14 2L4 14h7l-1 8 10-12h-7z',
+  arrow:'M4 12h16 M14 6l6 6-6 6',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+  calculator:'M5 2h14v20H5z M8 6h8v3H8z M9 13h.5 M14 13h.5 M9 17h.5 M14 17h.5'
+};
+const glyph = name => `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name] || paths.calculator}"/></svg>`;
+const card = t => {
+  const info = topics.get(t.slug);
+  const words = [t.name,t.short,info?.aliases,info?.summary].join(' ');
+  return `<a class="tool-card" href="${toolPath(t)}" data-group="${esc(info?.group || '')}" data-search="${esc(words)}"><span class="tool-icon" aria-hidden="true">${info ? glyph(t.slug) : t.icon}</span><span><strong>${esc(t.short || t.name)}</strong><small>${esc(info?.summary || t.summary)}</small></span>${info ? glyph('arrow') : ''}</a>`;
+};
 const urls = [];
 const page = async (path, html, mod = CALC_REVISAO, indexar = true) => { lastmod[path] = mod; const dir = new URL(`.${path}`, dist); await mkdir(dir, { recursive: true }); await writeFile(new URL('index.html', dir), html); if (indexar) urls.push(path); };
 
 // Home
 await page('/', shell({
-  title: `Calculadoras Trabalhistas ${ANO} Grátis: Rescisão, Férias, 13º e Salário Líquido | Meus Direitos CLT`,
-  description: `Descubra quanto você tem direito a receber: calculadora de rescisão, férias, 13º salário, FGTS, seguro-desemprego, horas extras, insalubridade e periculosidade com as regras de ${ANO}.`,
+  title: `Calculadoras trabalhistas grátis ${ANO} | Meus Direitos CLT`,
+  description: `Simule rescisão, salário líquido, férias, 13º e FGTS. Veja os descontos e a memória de cálculo nas calculadoras trabalhistas gratuitas, sem cadastro.`,
   path: '/',
-  schema: ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE, url: origin + '/', inLanguage: 'pt-BR' }) + ld({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE, url: origin + '/', logo: origin + OG, email: 'contato@meusdireitosclt.com.br' }),
-  body: `<main id="conteudo"><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Atualizado: jornada de 42 h e salário mínimo 2027 · grátis · sem cadastro</div><h1>Descubra quanto você tem <span class="accent">direito a receber</span></h1><p class="lead">Calculadoras trabalhistas com as regras da CLT e as tabelas oficiais de INSS, IR e seguro-desemprego. Faça a conta da sua rescisão, férias ou 13º em menos de 1 minuto.</p><div class="hero-actions"><a class="cta" href="/calculadora-rescisao/">Calcular minha rescisão</a><a class="cta ghost" href="#calculadoras">Ver todas as calculadoras</a></div></div><ul class="trust"><li><strong>Tabelas atualizadas</strong>INSS ${TABELA_INSS_ANO}, IR com isenção até R$ 5 mil, salário mínimo de ${money(minimoVigente())}</li><li><strong>Base na lei</strong>Cada cálculo cita a CLT, as súmulas do TST e as NRs</li><li><strong>Privado</strong>Os números que você digita ficam no seu aparelho</li></ul></div></section>
-<section id="calculadoras" class="wrap section"><div class="section-head"><h2>Calculadoras trabalhistas</h2><p>Escolha o que você quer calcular.</p></div><label class="sr" for="search">Buscar calculadora</label><input id="search" class="search" type="search" placeholder="Ex.: rescisão, férias, insalubridade" autocomplete="off"><div id="cards" class="cards">${cltTools.map(card).join('')}</div><p id="empty-search" class="empty" hidden>Nenhuma calculadora encontrada.</p></section>
-<section class="wrap section"><div class="section-head"><h2>Guias e tabelas ${ANO}</h2><p>Entenda seus direitos antes de assinar a rescisão. <a href="/tabelas/">Ver todas as tabelas e prazos</a></p></div><div class="posts">${[...artigos].sort((p, q) => (q.data > p.data ? 1 : -1)).slice(0, 12).map(a => `<a class="post" href="/artigos/${a.slug}/"><strong>${esc(a.titulo)}</strong><small>${esc(a.descricao)}</small></a>`).join('')}</div></section>
+  schema: ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE, url: origin + '/', inLanguage: 'pt-BR' }) + ld({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE, url: origin + '/', logo: origin + OG }),
+  body: `<main id="conteudo" class="home">
+<section class="intro"><div class="wrap intro-grid">
+<div><h1>Calculadoras <span>trabalhistas</span></h1>
+<p>Estime sua rescisão, confira as férias ou veja quanto vai cair na conta. Grátis e sem cadastro.</p>
+<div class="start"><a class="cta" href="/calculadora-rescisao/">Calcular rescisão ${glyph('arrow')}</a><a href="/calculadora-rescisao-empregada-domestica/">Rescisão de doméstica</a></div></div>
+<div class="preview"><h2>${glyph('salario-liquido')} Salário líquido</h2>
+<form id="quick" hidden><label for="gross">Salário bruto mensal</label>
+<div class="quick-row"><div><span>R$</span><input id="gross" required inputmode="decimal" autocomplete="off" placeholder="3.000,00" maxlength="18"></div><button>Calcular</button></div>
+<output id="estimate" for="gross" aria-live="polite"></output>
+<small>INSS ${TABELA_INSS_ANO} e IRRF, sem dependentes ou outros descontos. Cálculo no seu aparelho.</small></form>
+<a href="/calculadora-salario-liquido/">Incluir dependentes e outros descontos →</a></div>
+</div></section>
+<section id="calculadoras" class="wrap section">
+<div class="section-head"><h2>O que você quer calcular?</h2>
+<div class="finder" hidden><label for="search">${glyph('search')} Buscar calculadora</label><input id="search" class="search" type="search" placeholder="Ex. férias, acerto, FGTS" autocomplete="off" aria-controls="cards"></div></div>
+<div id="filters" hidden><div role="group" aria-label="Filtrar por assunto">${['Todas', ...Object.keys(groups)].map((g,i)=>`<button type="button" aria-pressed="${!i}">${esc(g)}</button>`).join('')}</div><span id="count" role="status"></span></div>
+<div id="cards" class="cards">${cltTools.map(card).join('')}</div>
+<div id="empty-search" class="empty" hidden><p>Nenhuma calculadora encontrada. Tente outro termo ou assunto.</p><button type="button" id="clear-all">Limpar busca e filtros</button></div></section>
+<section class="wrap section guides"><div class="section-head"><h2>Guias trabalhistas</h2><div><a href="/tabelas/">Tabelas e prazos</a><a href="/artigos/">Todos os artigos →</a></div></div><div class="posts">${[...artigos].sort((p,q)=>q.data.localeCompare(p.data)).slice(0,6).map(a => `<a class="post" href="/artigos/${a.slug}/"><time datetime="${a.data}">${dataBR(a.data)}</time><strong>${esc(a.titulo)}</strong></a>`).join('')}</div></section>
 <section class="wrap section"><details class="extras"><summary>Outras ferramentas gratuitas</summary><div class="cards small">${extraTools.map(card).join('')}</div></details></section></main>`
 }));
 
@@ -83,17 +148,18 @@ for (const t of tools) {
   const path = toolPath(t);
   const c = conteudo[t.slug];
   const isClt = t.category === 'Trabalhista';
-  const related = (isClt ? cltTools : extraTools.filter(x => x.category === t.category)).filter(x => x.slug !== t.slug).slice(0, 6);
+  const related = (isClt ? cltTools : extraTools.filter(x => x.category === t.category)).filter(x => x.slug !== t.slug)
+    .sort((a,b) => Number(topics.get(b.slug)?.group === topics.get(t.slug)?.group) - Number(topics.get(a.slug)?.group === topics.get(t.slug)?.group)).slice(0, 6);
   const relArt = (c?.artigos || []).map(artigoBy).filter(Boolean);
   const crumbs = [['Início', '/'], [isClt ? 'Calculadoras trabalhistas' : 'Ferramentas', isClt ? '/#calculadoras' : '/#'], [t.short || t.name, path]];
-  const body = `<main id="conteudo" class="wrap page"><nav class="breadcrumbs" aria-label="Trilha"><a href="/">Início</a> › <a href="${crumbs[1][1]}">${crumbs[1][0]}</a> › ${esc(t.short || t.name)}</nav><div class="layout"><div class="main-col"><header class="page-head"><span class="tool-icon big" aria-hidden="true">${t.icon}</span><div><h1>${esc(t.name)}</h1><p class="lead">${esc(c?.intro || t.summary)}</p>${isClt ? `<p class="updated">Revisado em ${dataBR(CALC_REVISAO)} · ${REGRAS}</p>` : ''}</div></header><section id="tool-root" class="panel" data-tool="${t.slug}"><form id="tool-form" novalidate></form><div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div><p class="note">${esc(t.example)}</p></section><div class="ad-slot" aria-hidden="true"></div>${c ? `<article class="prose">${c.secoes.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}${FONTES_CALC[t.slug] ? fontesHtml(FONTES_CALC[t.slug]) : ''}</article>${faqHtml(c.faq)}` : ''}</div><aside class="side">${relArt.length ? `<div class="side-card"><h2>Leia também</h2>${relArt.map(a => `<a href="/artigos/${a.slug}/">${esc(a.titulo)}</a>`).join('')}</div>` : ''}<div class="side-card"><h2>${isClt ? 'Outras calculadoras' : 'Relacionadas'}</h2>${related.map(x => `<a href="${toolPath(x)}">${x.icon} ${esc(x.short || x.name)}</a>`).join('')}</div><div class="side-card warn"><h2>Atenção</h2><p>O resultado é uma estimativa. Convenções coletivas, médias de variáveis e faltas podem alterar os valores. Confira o seu holerite e o TRCT.</p></div></aside></div></main>`;
+  const body = `<main id="conteudo" class="wrap page"><nav class="breadcrumbs" aria-label="Trilha"><a href="/">Início</a> › <a href="${crumbs[1][1]}">${crumbs[1][0]}</a> › ${esc(t.short || t.name)}</nav><div class="layout"><div class="main-col"><header class="page-head"><span class="tool-icon big" aria-hidden="true">${isClt ? glyph(t.slug) : t.icon}</span><div><h1>${esc(t.name)}</h1><p class="lead">${esc(c?.intro || t.summary)}</p>${isClt ? `<p class="updated">Revisado em ${dataBR(CALC_REVISAO)} · ${REGRAS}</p>` : ''}</div></header><section id="tool-root" class="panel" data-tool="${t.slug}"><form id="tool-form" novalidate></form><noscript>Ative o JavaScript para calcular. <a href="/tabelas/">Consultar tabelas e prazos</a></noscript><div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div><p class="note">${esc(t.example)}</p></section><div class="ad-slot" aria-hidden="true"></div>${c ? `<article class="prose">${c.secoes.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}${FONTES_CALC[t.slug] ? fontesHtml(FONTES_CALC[t.slug]) : ''}</article>${faqHtml(c.faq)}` : ''}</div><aside class="side">${relArt.length ? `<div class="side-card"><h2>Leia também</h2>${relArt.map(a => `<a href="/artigos/${a.slug}/">${esc(a.titulo)}</a>`).join('')}</div>` : ''}<div class="side-card"><h2>${isClt ? 'Outras calculadoras' : 'Relacionadas'}</h2>${related.map(x => `<a href="${toolPath(x)}">${esc(x.short || x.name)}</a>`).join('')}</div><div class="side-card warn"><h2>Atenção</h2><p>O resultado é uma estimativa. Convenções coletivas, médias de variáveis e faltas podem alterar os valores. Confira o seu holerite e o TRCT.</p></div></aside></div></main>`;
   const schema = ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, description: t.summary, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, url: origin + path }) + crumbsLd(crumbs) + faqLd(c?.faq);
   // Ferramentas fora do tema trabalhista: continuam no ar, mas fora do Google (noindex) para manter o foco do site.
   await page(path, shell({ title: `${t.title || t.name + ' grátis'} | ${SITE}`, description: t.summary, path, schema, body, robots: isClt ? '' : 'noindex, follow' }), isClt ? CALC_REVISAO : '2026-10-10', isClt);
 }
 
 // Artigos
-await page('/artigos/', shell({ title: `Guias de direitos trabalhistas e tabelas ${ANO} | ${SITE}`, description: 'Guias sobre rescisão, demissão, seguro-desemprego, INSS, Imposto de Renda, insalubridade e periculosidade, com as regras vigentes.', path: '/artigos/', body: `<main id="conteudo" class="wrap page"><h1>Guias e tabelas ${ANO}</h1><p class="lead">Explicações diretas sobre os seus direitos, com base na CLT e nas normas em vigor.</p><div class="posts">${[...artigos].sort((p, q) => (q.data > p.data ? 1 : -1)).map(a => `<a class="post" href="/artigos/${a.slug}/"><strong>${esc(a.titulo)}</strong><small>${esc(a.descricao)}</small></a>`).join('')}</div></main>` }), artigos.map(a => a.data).sort().at(-1));
+await page('/artigos/', shell({ title: `Guias de direitos trabalhistas e tabelas ${ANO} | ${SITE}`, description: 'Guias sobre rescisão, demissão, seguro-desemprego, INSS, Imposto de Renda, insalubridade e periculosidade, com as regras vigentes.', path: '/artigos/', body: `<main id="conteudo" class="wrap page"><h1>Guias e tabelas ${ANO}</h1><p class="lead">Explicações diretas sobre os seus direitos, com base na CLT e nas normas em vigor.</p><div class="posts">${[...artigos].sort((p, q) => q.data.localeCompare(p.data)).map(a => `<a class="post" href="/artigos/${a.slug}/"><time datetime="${a.data}">${dataBR(a.data)}</time><strong>${esc(a.titulo)}</strong><small>${esc(a.descricao)}</small></a>`).join('')}</div></main>` }), artigos.map(a => a.data).sort().at(-1));
 for (const a of artigos) {
   const path = `/artigos/${a.slug}/`;
   const calc = toolBy(a.calculadora);
@@ -120,7 +186,7 @@ const inst = {
   sobre: ['Sobre o Meus Direitos CLT', `<p>O <strong>Meus Direitos CLT</strong> é um site independente de calculadoras e guias trabalhistas. Ele existe para que qualquer trabalhador consiga conferir, de forma rápida e gratuita, quanto tem direito a receber na rescisão, nas férias, no 13º e em outras situações do contrato de trabalho.</p><p>Os cálculos seguem a Consolidação das Leis do Trabalho (CLT), a Constituição Federal, as súmulas do Tribunal Superior do Trabalho e as tabelas oficiais do INSS, da Receita Federal e do Ministério do Trabalho. O conteúdo é revisado sempre que a legislação ou as tabelas mudam.</p><h2 id="metodologia">Como fazemos e revisamos os cálculos</h2><ul><li><strong>Fontes primárias:</strong> cada regra vem do texto da lei (CLT, Constituição, leis do FGTS, do seguro-desemprego e do 13º), das súmulas do TST e das portarias oficiais do INSS, da Receita Federal e do Ministério do Trabalho. Os links ficam no fim de cada página.</li><li><strong>Testes automáticos:</strong> as fórmulas são conferidas por testes com casos conhecidos (por exemplo, o desconto do INSS sobre o salário mínimo e o valor da hora com o divisor 210) antes de qualquer publicação.</li><li><strong>Atualização:</strong> quando muda uma tabela ou uma lei, atualizamos as calculadoras e os guias e registramos a data de revisão no topo da página.</li><li><strong>Correções:</strong> encontrou um erro? Escreva para o <a href="/contato/">contato</a>. Corrigimos e atualizamos a data de revisão.</li></ul><h2>Limites</h2><p>Os resultados são estimativas pelas regras gerais da lei. Convenções coletivas, faltas, médias de variáveis e decisões judiciais podem mudar os valores. Para casos específicos, procure o sindicato da sua categoria, um advogado trabalhista ou a Defensoria Pública.</p><p>O site é mantido com anúncios do Google AdSense, que não influenciam o conteúdo.</p>`],
   privacidade: ['Política de privacidade', `<p>As calculadoras funcionam no seu navegador: os valores digitados não são enviados nem armazenados por este site.</p><p>Este site poderá exibir anúncios do Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com">Configurações de anúncios do Google</a>. Saiba mais em <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.</p><p>Podemos usar estatísticas agregadas de acesso para melhorar o conteúdo. Não vendemos dados pessoais.</p>`],
   termos: ['Termos de uso', `<p>As calculadoras e os textos deste site têm finalidade informativa e são oferecidos gratuitamente. Os resultados são estimativas baseadas nas regras gerais da legislação e podem não refletir convenções coletivas, acordos individuais ou decisões judiciais específicas. Confira sempre os valores com documentos oficiais e, se necessário, com um profissional habilitado.</p>`],
-  contato: ['Contato', `<p>Encontrou um erro em algum cálculo ou tem uma sugestão de calculadora? Envie sua mensagem para <a href="mailto:contato@meusdireitosclt.com.br">contato@meusdireitosclt.com.br</a>. Respondemos em até 3 dias úteis.</p><p>Não fazemos atendimento jurídico individual. Para dúvidas sobre o seu caso, procure o sindicato da sua categoria, a Defensoria Pública ou um advogado trabalhista.</p>`]
+  contato: ['Contato', `<p>Encontrou um erro em algum cálculo ou tem uma sugestão de calculadora? Envie sua mensagem para <a href="mailto:contato@meusdireitosclt.com.br">contato@meusdireitosclt.com.br</a>.</p><p>Não fazemos atendimento jurídico individual. Para dúvidas sobre o seu caso, procure o sindicato da sua categoria, a Defensoria Pública ou um advogado trabalhista.</p>`]
 };
 for (const [slug, [h, html]] of Object.entries(inst)) await page(`/${slug}/`, shell({ title: `${h} | ${SITE}`, description: h + ' — ' + SITE, path: `/${slug}/`, body: `<main id="conteudo" class="wrap page"><article class="prose narrow"><h1>${h}</h1>${html}</article></main>` }));
 

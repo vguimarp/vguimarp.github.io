@@ -7,11 +7,61 @@ const normalize = value => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowe
 function homeSearch() {
   const search = $('search'), cards = $('cards'), empty = $('empty-search');
   if (!search || !cards) return;
-  search.addEventListener('input', () => {
-    const q = normalize(search.value.trim());
-    let visible = 0;
-    for (const item of cards.children) { const ok = item.dataset.search.includes(q); item.hidden = !ok; if (ok) visible += 1; }
-    empty.hidden = visible > 0;
+  const filters = $('filters'), buttons = [...filters.querySelectorAll('button')];
+  const entries = [...cards.children].map(el => [el, normalize(el.dataset.search)]);
+  let active = buttons[0];
+  const apply = () => {
+    const words = normalize(search.value).split(/[^a-z0-9]+/).filter(Boolean);
+    let count = 0;
+    for (const [el, keywords] of entries) {
+      el.hidden = (active !== buttons[0] && active.textContent !== el.dataset.group)
+        || !words.every(word => keywords.includes(word));
+      if (!el.hidden) count++;
+    }
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+    empty.hidden = count > 0;
+    $('count').textContent = count === 1 ? '1 calculadora' : count + ' calculadoras';
+  };
+  buttons.forEach(button => button.addEventListener('click', () => { active = button; apply(); }));
+  $('clear-all').addEventListener('click', () => {
+    active = buttons[0]; search.value = ''; apply(); search.focus();
+  });
+  search.addEventListener('input', apply);
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      const matches = cards.querySelectorAll('a:not([hidden])');
+      if (matches.length === 1) matches[0].click();
+    }
+  });
+  filters.hidden = search.parentElement.hidden = false;
+  apply();
+}
+
+function quickSalary() {
+  const form = $('quick');
+  if (!form) return;
+  const field = $('gross'), result = $('estimate');
+  form.hidden = false;
+  field.addEventListener('input', () => { result.textContent = ''; field.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const raw = field.value.trim().replace(/^R\$\s*/i, '');
+    const br = /^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(raw);
+    const salario = br ? Number(raw.replaceAll('.', '').replace(',', '.'))
+      : /^\d+\.\d{1,2}$/.test(raw) ? Number(raw) : NaN;
+    if (!(salario > 0 && Number.isSafeInteger(Math.round(salario * 100)))) {
+      field.setAttribute('aria-invalid', 'true');
+      result.textContent = 'Informe um salário maior que zero, como 3.000,00.';
+      field.focus(); return;
+    }
+    try {
+      const lines = calculate('salario-liquido', {salario}).split('\n');
+      const net = lines.find(line => line.startsWith('Salário líquido: '));
+      if (!net) throw new Error();
+      result.textContent = [net.replace('Salário líquido:', 'Líquido estimado:'),
+        lines.filter(line => /^(INSS|IRRF):/.test(line)).join(' · '),
+        lines.find(line => line.startsWith('Observação:'))].filter(Boolean).join('\n');
+    } catch { result.textContent = 'Não foi possível simular. Use a calculadora completa abaixo.'; }
   });
 }
 
@@ -51,15 +101,15 @@ function renderResult(box, text) {
   box.append(table);
 }
 
-function shareBox(result, tool) {
+function shareBox(result, tool, calculation) {
   const wrap = document.createElement('div'); wrap.className = 'share';
   const url = location.origin + location.pathname;
   const msg = `Fiz a conta no ${tool.name} (grátis, sem cadastro): ${url}`;
   const wa = document.createElement('a'); wa.className = 'share-wa'; wa.target = '_blank'; wa.rel = 'noopener';
-  wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`; wa.textContent = 'Enviar no WhatsApp';
+  wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`; wa.textContent = 'Enviar link pelo WhatsApp';
   const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'share-copy'; copy.textContent = 'Copiar resultado';
   copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(`${tool.name}\n${result.innerText}\n${url}`); copy.textContent = 'Copiado!'; } catch { copy.textContent = 'Não foi possível copiar'; }
+    try { await navigator.clipboard.writeText(`${tool.name}\n${calculation}\n${url}`); copy.textContent = 'Copiado!'; } catch { copy.textContent = 'Não foi possível copiar'; }
   });
   const print = document.createElement('button'); print.type = 'button'; print.className = 'share-copy'; print.textContent = 'Imprimir / PDF';
   print.addEventListener('click', () => window.print());
@@ -87,24 +137,28 @@ function renderTool() {
   button.className = 'primary'; button.type = 'submit';
   button.textContent = tool.category === 'Trabalhista' ? 'Calcular agora' : tool.slug === 'uuid' ? 'Gerar UUID' : 'Calcular / converter';
   form.append(fields, button);
+  form.addEventListener('input', () => { $('result').hidden = true; $('result').replaceChildren(); });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const result = $('result');
     try {
       const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, typeof v === 'string' ? v.replace(/\s/g, '').replace(/^(\d{1,3}(\.\d{3})+)(,\d+)?$/, m => m.replace(/\./g, '')).replace(',', '.') : v]));
       for (const f of tool.fields) if (f.type !== 'number') values[f.id] = new FormData(form).get(f.id);
-      renderResult(result, calculate(tool.slug, values));
+      const calculation = calculate(tool.slug, values);
+      renderResult(result, calculation);
+      if (tool.category === 'Trabalhista') shareBox(result, tool, calculation);
       result.className = 'result success';
     } catch (error) {
       result.textContent = error instanceof Error ? error.message : 'Não foi possível concluir.';
       result.className = 'result error';
     }
     result.hidden = false; result.focus();
-    if (result.className === 'result success' && tool.category === 'Trabalhista') shareBox(result, tool);
+
   });
 }
 
 homeSearch();
+quickSalary();
 renderTool();
 const year = $('year');
 if (year) year.textContent = String(new Date().getFullYear());
