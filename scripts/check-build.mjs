@@ -9,7 +9,7 @@ const check = async (path, required) => {
     for (const r of required) if (!html.includes(r)) failures.push(`${path}: ausente ${r}`);
   } catch { failures.push(`${path}: página ausente`); }
 };
-for (const tool of tools) await check(toolPath(tool), ['<title>', 'rel="canonical"', 'application/ld+json', 'id="tool-form"']);
+for (const tool of tools) await check(toolPath(tool), ['<title>', tool.category === 'Trabalhista' ? 'rel="canonical"' : 'content="noindex, follow"', 'application/ld+json', 'id="tool-form"']);
 for (const a of artigos) await check(`/artigos/${a.slug}/`, ['<title>', 'rel="canonical"', '"Article"']);
 for (const file of ['index.html', 'sitemap.xml', 'robots.txt', '404.html']) {
   try { await access(new URL(`../dist/${file}`, import.meta.url)); } catch { failures.push(`${file}: ausente`); }

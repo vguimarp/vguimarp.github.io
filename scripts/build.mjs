@@ -64,7 +64,7 @@ const shell = ({ title, description, path, body, schema = '', type = 'website', 
 
 const card = t => `<a class="tool-card" href="${toolPath(t)}" data-search="${esc((t.name + ' ' + t.summary).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())}"><span class="tool-icon" aria-hidden="true">${t.icon}</span><span><strong>${esc(t.short || t.name)}</strong><small>${esc(t.summary)}</small></span></a>`;
 const urls = [];
-const page = async (path, html, mod = CALC_REVISAO) => { lastmod[path] = mod; const dir = new URL(`.${path}`, dist); await mkdir(dir, { recursive: true }); await writeFile(new URL('index.html', dir), html); urls.push(path); };
+const page = async (path, html, mod = CALC_REVISAO, indexar = true) => { lastmod[path] = mod; const dir = new URL(`.${path}`, dist); await mkdir(dir, { recursive: true }); await writeFile(new URL('index.html', dir), html); if (indexar) urls.push(path); };
 
 // Home
 await page('/', shell({
@@ -88,7 +88,8 @@ for (const t of tools) {
   const crumbs = [['Início', '/'], [isClt ? 'Calculadoras trabalhistas' : 'Ferramentas', isClt ? '/#calculadoras' : '/#'], [t.short || t.name, path]];
   const body = `<main id="conteudo" class="wrap page"><nav class="breadcrumbs" aria-label="Trilha"><a href="/">Início</a> › <a href="${crumbs[1][1]}">${crumbs[1][0]}</a> › ${esc(t.short || t.name)}</nav><div class="layout"><div class="main-col"><header class="page-head"><span class="tool-icon big" aria-hidden="true">${t.icon}</span><div><h1>${esc(t.name)}</h1><p class="lead">${esc(c?.intro || t.summary)}</p>${isClt ? `<p class="updated">Revisado em ${dataBR(CALC_REVISAO)} · ${REGRAS}</p>` : ''}</div></header><section id="tool-root" class="panel" data-tool="${t.slug}"><form id="tool-form" novalidate></form><div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div><p class="note">${esc(t.example)}</p></section><div class="ad-slot" aria-hidden="true"></div>${c ? `<article class="prose">${c.secoes.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}${FONTES_CALC[t.slug] ? fontesHtml(FONTES_CALC[t.slug]) : ''}</article>${faqHtml(c.faq)}` : ''}</div><aside class="side">${relArt.length ? `<div class="side-card"><h2>Leia também</h2>${relArt.map(a => `<a href="/artigos/${a.slug}/">${esc(a.titulo)}</a>`).join('')}</div>` : ''}<div class="side-card"><h2>${isClt ? 'Outras calculadoras' : 'Relacionadas'}</h2>${related.map(x => `<a href="${toolPath(x)}">${x.icon} ${esc(x.short || x.name)}</a>`).join('')}</div><div class="side-card warn"><h2>Atenção</h2><p>O resultado é uma estimativa. Convenções coletivas, médias de variáveis e faltas podem alterar os valores. Confira o seu holerite e o TRCT.</p></div></aside></div></main>`;
   const schema = ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, description: t.summary, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, url: origin + path }) + crumbsLd(crumbs) + faqLd(c?.faq);
-  await page(path, shell({ title: `${t.title || t.name + ' grátis'} | ${SITE}`, description: t.summary, path, schema, body }), isClt ? CALC_REVISAO : '2026-10-10');
+  // Ferramentas fora do tema trabalhista: continuam no ar, mas fora do Google (noindex) para manter o foco do site.
+  await page(path, shell({ title: `${t.title || t.name + ' grátis'} | ${SITE}`, description: t.summary, path, schema, body, robots: isClt ? '' : 'noindex, follow' }), isClt ? CALC_REVISAO : '2026-10-10', isClt);
 }
 
 // Artigos
