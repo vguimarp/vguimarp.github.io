@@ -32,7 +32,7 @@ export const conteudo = {
       ['Quando a empresa deve pagar as férias?', 'Até 2 dias antes do início das férias (art. 145 da CLT). O atraso pode gerar pagamento em dobro, conforme entendimento da Justiça do Trabalho.'],
       ['O 1/3 de férias tem desconto?', 'Sim. Férias gozadas + 1/3 têm desconto de INSS e IR. Já o abono pecuniário (dias vendidos) e as férias indenizadas na rescisão são isentos.']
     ],
-    artigos: ['ferias-vendendo-10-dias', 'tabela-inss-2026', 'tabela-imposto-de-renda-2026']
+    artigos: ['ferias-vendendo-10-dias', 'tabela-inss-2026', 'tabela-imposto-de-renda-2026', 'trabalhar-feriado-natal-ano-novo-paga-dobro']
   },
 
   'decimo-terceiro': {
@@ -74,7 +74,7 @@ export const conteudo = {
       ['Qual o valor da hora do salário mínimo em 2027?', 'R$ 8,30 com o divisor 210 da jornada de 42 horas. A partir de 16/12/2027, com a jornada de 40 horas, sobe para R$ 8,72.'],
       ['A diária de um trabalhador avulso é calculada assim?', 'Não necessariamente. Diaristas e autônomos combinam o próprio valor. A conta salário ÷ 30 serve para quem tem salário mensal, por exemplo no desconto de faltas e no saldo de salário.']
     ],
-    artigos: ['salario-minimo-2027', 'jornada-42-horas-divisor-210']
+    artigos: ['salario-minimo-2027', 'jornada-42-horas-divisor-210', 'trabalhar-feriado-natal-ano-novo-paga-dobro']
   },
 
   'horas-extras': {
@@ -87,7 +87,7 @@ export const conteudo = {
       ['Banco de horas pode substituir o pagamento?', 'Sim, se houver acordo individual escrito (compensação em até 6 meses) ou acordo/convenção coletiva (até 1 ano). Horas não compensadas devem ser pagas como extras na rescisão.'],
       ['Cargo de confiança recebe hora extra?', 'Gerentes com poder de gestão e gratificação de pelo menos 40% ficam fora do controle de jornada (art. 62, II, da CLT) e, em regra, não recebem horas extras.']
     ],
-    artigos: ['jornada-42-horas-divisor-210', 'direitos-demissao-sem-justa-causa']
+    artigos: ['jornada-42-horas-divisor-210', 'direitos-demissao-sem-justa-causa', 'trabalhar-feriado-natal-ano-novo-paga-dobro']
   },
 
   fgts: {
@@ -113,7 +113,7 @@ export const conteudo = {
       ['Quem faz acordo com a empresa recebe seguro-desemprego?', 'Não. Na rescisão por acordo (art. 484-A da CLT), o trabalhador não tem direito ao seguro-desemprego.'],
       ['Qual o valor máximo do seguro-desemprego em 2026?', 'R$ 2.518,65 por parcela, para quem teve média salarial acima de R$ 3.703,99.']
     ],
-    artigos: ['seguro-desemprego-2026', 'direitos-demissao-sem-justa-causa']
+    artigos: ['seguro-desemprego-2026', 'direitos-demissao-sem-justa-causa', 'abono-salarial-pis-pasep-2027']
   },
 
   'aviso-previo': {
