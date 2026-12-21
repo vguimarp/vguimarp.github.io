@@ -22,9 +22,10 @@ const LEIS = {
   aviso: ['Lei 12.506/2011 (aviso prévio proporcional)', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm'],
   seguro: ['Lei 7.998/1990 (seguro-desemprego e abono)', 'https://www.planalto.gov.br/ccivil_03/leis/l7998.htm'],
   decimo: ['Lei 4.090/1962 (13º salário)', 'https://www.planalto.gov.br/ccivil_03/leis/l4090.htm'],
-  dsr: ['Lei 605/1949 (repouso semanal e feriados)', 'https://www.planalto.gov.br/ccivil_03/leis/l0605.htm']
+  dsr: ['Lei 605/1949 (repouso semanal e feriados)', 'https://www.planalto.gov.br/ccivil_03/leis/l0605.htm'],
+  dom: ['Lei Complementar 150/2015 (emprego doméstico)', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm']
 };
-const FONTES_CALC = { rescisao: ['clt', 'fgts', 'aviso', 'decimo'], ferias: ['clt', 'cf'], 'decimo-terceiro': ['decimo', 'clt'], 'salario-liquido': ['clt'], inss: ['cf'], 'valor-dia-hora': ['clt', 'cf'], 'horas-extras': ['clt', 'cf', 'dsr'], fgts: ['fgts'], 'seguro-desemprego': ['seguro'], 'aviso-previo': ['aviso', 'clt'], insalubridade: ['clt'], periculosidade: ['clt'], 'adicional-noturno': ['clt'] };
+const FONTES_CALC = { rescisao: ['clt', 'fgts', 'aviso', 'decimo'], ferias: ['clt', 'cf'], 'decimo-terceiro': ['decimo', 'clt'], 'salario-liquido': ['clt'], inss: ['cf'], 'rescisao-domestica': ['dom', 'aviso', 'decimo'], 'salario-bruto': ['clt'], 'valor-dia-hora': ['clt', 'cf'], 'horas-extras': ['clt', 'cf', 'dsr'], fgts: ['fgts'], 'seguro-desemprego': ['seguro'], 'aviso-previo': ['aviso', 'clt'], insalubridade: ['clt'], periculosidade: ['clt'], 'adicional-noturno': ['clt'] };
 const fontesHtml = keys => `<p class="fontes"><strong>Fontes oficiais:</strong> ${keys.map(k => `<a href="${LEIS[k][1]}" rel="noopener" target="_blank">${LEIS[k][0]}</a>`).join(' · ')}.</p>`;
 const OG = '/og.png';
 const slugify = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

@@ -4,7 +4,7 @@ import { calculate, calculators } from '../lib/calculations.js';
 
 test('todas as ferramentas publicadas têm cálculo', async () => {
   const { tools } = await import('../data/tools.js');
-  assert.equal(tools.length, 40);
+  assert.equal(tools.length, 42);
   for (const tool of tools) assert.equal(typeof calculators[tool.slug], 'function', tool.slug);
 });
 
@@ -131,4 +131,14 @@ test('rescisão em dezembro: 13º do ano + projeção do aviso no ano seguinte, 
   assert.match(r, /13º de 2027 pela projeção do aviso \(1\/12\): R\$\s208,33/);
   assert.match(r, /1ª parcela do 13º já recebida em novembro \(estimada\): -R\$\s1\.250,00/);
   assert.match(calculate('rescisao', { ...base, demissao: '2026-12-22', aviso: 'trabalhado' }), /13º de 2026: já pago até 20\/12/);
+});
+
+test('rescisão de doméstica (LC 150) e salário bruto reverso', () => {
+  const base = { salario: 1800, admissao: '2023-02-01', demissao: '2026-11-20', aviso: 'indenizado', vencidas: '0', ref: '2026-12-20' };
+  const sj = calculate('rescisao-domestica', { ...base, motivo: 'sem_justa' });
+  assert.match(sj, /Liberados para a empregada/);
+  assert.match(sj, /3 parcelas de R\$\s1\.621,00/);
+  assert.doesNotMatch(sj, /Multa rescisória \(40%\)/);
+  assert.match(calculate('rescisao-domestica', { ...base, motivo: 'pedido', aviso: 'trabalhado' }), /Voltam para o empregador/);
+  assert.match(calculate('salario-bruto', { liquido: 5000 }), /Salário líquido resultante: R\$\s5\.000,0[01]/);
 });
