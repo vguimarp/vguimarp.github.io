@@ -5,7 +5,52 @@ const tabela13 = `<table><thead><tr><th>Meses trabalhados</th><th>Salário R$ 1.
 const tabelaAbono = `<table><thead><tr><th>Meses trabalhados em 2025</th><th>Valor aproximado do abono</th></tr></thead><tbody>${Array.from({ length: 12 }, (_, i) => i + 1).map(m => `<tr><td>${m} ${m === 1 ? 'mês' : 'meses'}</td><td>${brl(1743 / 12 * m)}</td></tr>`).join('')}</tbody></table>`;
 const tabelaFeriado = [1743, 2100, 3000, 4500].map(sal => `<tr><td>${brl(sal)}</td><td>${brl(sal / 30)}</td><td>${brl(sal / 30 * 2)}</td></tr>`).join('');
 
+// Calendário 2027: feriados nacionais e 5º dia útil (calculados, não digitados à mão).
+const pascoa = ano => { const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return new Date(Date.UTC(ano, mes - 1, dia)); };
+const addDias = (d, n) => new Date(d.getTime() + n * 864e5);
+const iso = d => d.toISOString().slice(0, 10);
+const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const fmt = d => `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+const P27 = pascoa(2027);
+const feriados2027 = [['2027-01-01', 'Confraternização Universal'], [iso(addDias(P27, -2)), 'Paixão de Cristo (Sexta-feira Santa)'], ['2027-04-21', 'Tiradentes'], ['2027-05-01', 'Dia do Trabalho'], ['2027-09-07', 'Independência do Brasil'], ['2027-10-12', 'Nossa Senhora Aparecida'], ['2027-11-02', 'Finados'], ['2027-11-15', 'Proclamação da República'], ['2027-11-20', 'Dia Nacional de Zumbi e da Consciência Negra'], ['2027-12-25', 'Natal']].map(([d, n]) => [new Date(`${d}T00:00:00Z`), n]);
+const facultativos2027 = [[addDias(P27, -48), 'Carnaval (segunda-feira)'], [addDias(P27, -47), 'Carnaval (terça-feira)'], [addDias(P27, -46), 'Quarta-feira de Cinzas (até as 14h, no serviço público)'], [addDias(P27, 60), 'Corpus Christi']];
+const feriadoSet = new Set([...feriados2027.map(([d]) => iso(d)), '2028-01-01']);
+const quintoDiaUtil = (ano, mes) => { let d = new Date(Date.UTC(ano, mes, 1)), n = 0; for (;;) { if (d.getUTCDay() !== 0 && !feriadoSet.has(iso(d))) n += 1; if (n === 5) return d; d = addDias(d, 1); } };
+const prolongado = d => { const w = d.getUTCDay(); return w === 1 || w === 5 ? 'Fim de semana prolongado' : w === 2 || w === 4 ? 'Possível emenda (ponte)' : w === 0 || w === 6 ? 'Cai no fim de semana' : 'Meio da semana'; };
+const tabelaFeriados = `<table><thead><tr><th>Data</th><th>Dia da semana</th><th>Feriado nacional</th><th>Folga</th></tr></thead><tbody>${feriados2027.map(([d, n]) => `<tr><td>${fmt(d)}</td><td>${DIAS[d.getUTCDay()]}</td><td>${n}</td><td>${prolongado(d)}</td></tr>`).join('')}</tbody></table>`;
+const tabelaFacultativos = `<table><thead><tr><th>Data</th><th>Dia da semana</th><th>Ponto facultativo</th></tr></thead><tbody>${facultativos2027.map(([d, n]) => `<tr><td>${fmt(d)}</td><td>${DIAS[d.getUTCDay()]}</td><td>${n}</td></tr>`).join('')}</tbody></table>`;
+const tabelaQuinto = `<table><thead><tr><th>Salário referente a</th><th>Pago até (5º dia útil)</th><th>Dia da semana</th></tr></thead><tbody>${Array.from({ length: 12 }, (_, i) => { const d = quintoDiaUtil(i === 11 ? 2028 : 2027, (i + 1) % 12); return `<tr><td>${MESES[i]} de 2027</td><td>${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}</td><td>${DIAS[d.getUTCDay()]}</td></tr>`; }).join('')}</tbody></table>`;
+const dez2026 = quintoDiaUtil(2027, 0);
+
 export const artigos = [
+  {
+    slug: 'feriados-2027', titulo: 'Feriados 2027: calendário completo, feriados prolongados e quem trabalha recebe em dobro?',
+    descricao: 'Lista dos 10 feriados nacionais de 2027 com o dia da semana, os feriadões, Carnaval e Corpus Christi (pontos facultativos) e o que a CLT diz sobre trabalhar no feriado.',
+    calculadora: 'horas-extras', data: '2026-12-21',
+    html: `<p>Em 2027 o Brasil tem <strong>10 feriados nacionais</strong> previstos em lei. Três caem no sábado (Dia do Trabalho, Consciência Negra e Natal). Ano-Novo, Sexta-feira Santa e Proclamação da República emendam com o fim de semana, e Independência, Nossa Senhora Aparecida e Finados caem numa terça-feira, o que favorece a emenda.</p>
+<h2>Feriados nacionais de 2027</h2>${tabelaFeriados}
+<p>As datas seguem as Leis 662/1949, 6.802/1980, 9.093/1995 e 14.759/2023 (Consciência Negra). A data da Sexta-feira Santa muda a cada ano porque depende da Páscoa, que em 2027 cai em 28 de março.</p>
+<h2>Carnaval e Corpus Christi são feriado?</h2><p>Não em todo o país. Carnaval e Corpus Christi são <strong>pontos facultativos</strong> no serviço público federal. Na empresa privada, só há folga se houver lei estadual ou municipal que torne a data feriado, previsão em convenção coletiva ou liberação do empregador.</p>${tabelaFacultativos}
+<p>O governo federal publica a lista oficial de feriados e pontos facultativos de 2027 em portaria do Ministério da Gestão, normalmente no fim de dezembro. Estados e municípios têm feriados próprios, como 9 de julho em São Paulo e 20 de janeiro (São Sebastião) no Rio de Janeiro.</p>
+<h2>Trabalhar no feriado: o que diz a lei</h2><p>No feriado, o empregado tem direito ao descanso remunerado (Lei 605/1949). Se precisar trabalhar, a empresa deve dar outra folga ou pagar o dia <strong>em dobro</strong> (Súmula 146 do TST). No comércio, o trabalho em feriados depende de convenção coletiva (Lei 10.101/2000, art. 6º-A). Veja exemplos de cálculo em <a href="/artigos/trabalhar-feriado-natal-ano-novo-paga-dobro/">Trabalhar no feriado paga em dobro?</a></p>
+<h2>Emenda de feriado (ponte) é obrigatória?</h2><p>Não. A empresa pode liberar a segunda ou a sexta-feira entre o feriado e o fim de semana, mas não é obrigada. Quando libera, pode pedir a compensação das horas, desde que isso esteja combinado por escrito, em geral em banco de horas ou acordo de compensação.</p>
+<h2>Feriado e o pagamento do salário</h2><p>Feriados não são dias úteis e empurram o prazo do salário. Confira as datas em <a href="/artigos/quinto-dia-util-2027/">Quinto dia útil 2027</a>.</p>`,
+    faq: [['Quantos feriados nacionais tem 2027?', 'Dez: 1º/01, 26/03 (Sexta-feira Santa), 21/04, 1º/05, 07/09, 12/10, 02/11, 15/11, 20/11 e 25/12.'], ['Quando é o Carnaval de 2027?', 'Segunda e terça-feira, 8 e 9 de fevereiro de 2027. É ponto facultativo, não feriado nacional.'], ['Quais feriados de 2027 caem no fim de semana?', 'Dia do Trabalho (1º/05), Consciência Negra (20/11) e Natal (25/12) caem no sábado.'], ['Quem trabalha no feriado recebe em dobro?', 'Sim, se a empresa não der outra folga no lugar (Súmula 146 do TST).']]
+  },
+  {
+    slug: 'quinto-dia-util-2027', titulo: 'Quinto dia útil 2027: tabela com a data do pagamento do salário em cada mês',
+    descricao: 'Veja até quando o salário deve ser pago em cada mês de 2027 (5º dia útil), por que o sábado conta, o que fazer se o salário atrasar e a multa por atraso.',
+    calculadora: 'salario-liquido', data: '2026-12-21',
+    html: `<p>Quem recebe salário por mês deve ser pago <strong>até o 5º dia útil do mês seguinte</strong> ao trabalhado (art. 459, §1º, da CLT). O salário de dezembro de 2026 deve cair até <strong>07/01/2027</strong>, porque 1º de janeiro é feriado.</p>
+<h2>Calendário do quinto dia útil em 2027</h2>${tabelaQuinto}
+<p>Na contagem, o <strong>sábado conta como dia útil</strong>; domingos e feriados nacionais, não. Feriados estaduais e municipais podem empurrar a data na sua cidade. Se a empresa paga por depósito e o prazo cai no sábado, ela deve garantir que o dinheiro esteja disponível até esse dia; na prática, muitas antecipam para a sexta-feira.</p>
+<h2>Como contar o quinto dia útil</h2><ol><li>Comece no dia 1º do mês seguinte ao trabalhado.</li><li>Pule domingos e feriados.</li><li>Conte segunda a sábado até chegar ao quinto dia.</li></ol><p>Exemplo: em maio de 2027, o dia 1º é feriado (sábado) e o dia 2 é domingo. Contando de 3 a 7 de maio, o 5º dia útil é <strong>sexta-feira, 07/05</strong>.</p>
+<h2>O que vale pela convenção ou pelo contrato</h2><p>O 5º dia útil é o prazo máximo. Convenções coletivas e contratos podem fixar uma data anterior, e o adiantamento quinzenal (vale) só existe se estiver previsto. Para quem recebe por semana ou quinzena, o pagamento deve sair até o 5º dia após o vencimento.</p>
+<h2>Salário atrasado: o que fazer</h2><ul><li>Atrasos podem gerar multa prevista na convenção coletiva e correção do valor.</li><li>Atraso repetido (mora salarial) é motivo de <a href="/artigos/rescisao-indireta/">rescisão indireta</a>, com os mesmos direitos da demissão sem justa causa.</li><li>Você pode denunciar no canal do Ministério do Trabalho (gov.br) ou procurar o sindicato.</li></ul>
+<p>Quer saber quanto cai na conta? Use a <a href="/calculadora-salario-liquido/">calculadora de salário líquido</a>. Veja também os <a href="/artigos/feriados-2027/">feriados de 2027</a>.</p>`,
+    faq: [['Quando cai o quinto dia útil de janeiro de 2027?', 'O salário de dezembro de 2026 deve ser pago até quinta-feira, 07/01/2027, porque 1º de janeiro é feriado.'], ['Sábado conta como dia útil para o pagamento do salário?', 'Sim. Na contagem do 5º dia útil o sábado conta; só domingos e feriados ficam de fora.'], ['O que acontece se a empresa atrasar o salário?', 'O valor deve ser corrigido, pode haver multa da convenção coletiva e, se o atraso for repetido, o empregado pode pedir a rescisão indireta.']]
+  },
   {
     slug: 'abono-salarial-pis-pasep-2027', titulo: 'Abono salarial PIS/Pasep 2027: calendário, quem tem direito e valor',
     descricao: 'Abono do PIS/Pasep 2027 (ano-base 2025): pagamento a partir de 15/02 pelo mês de nascimento, renda média de até R$ 2.874, tabela de valores por meses trabalhados e como consultar.',
@@ -107,7 +152,7 @@ export const artigos = [
   {
     slug: 'tabela-inss-2026', titulo: 'Tabela INSS 2026: alíquotas, faixas e como calcular o desconto',
     descricao: 'Tabela do INSS 2026 para empregados: alíquotas de 7,5% a 14%, teto de R$ 8.475,55, desconto máximo de R$ 988,09 e exemplo de cálculo.',
-    calculadora: 'salario-liquido', data: '2026-12-09',
+    calculadora: 'inss', data: '2026-12-09',
     html: `<p>O desconto do INSS no contracheque segue uma tabela <strong>progressiva</strong>: cada alíquota incide apenas sobre a parte do salário que está dentro da sua faixa. Esta é a tabela de 2026 para empregados, domésticos e avulsos (Portaria Interministerial MPS/MF nº 13/2026).</p>
 <h2>Tabela de contribuição do INSS 2026</h2>
 <table><thead><tr><th>Salário de contribuição</th><th>Alíquota</th></tr></thead><tbody><tr><td>Até R$ 1.621,00</td><td>7,5%</td></tr><tr><td>De R$ 1.621,01 a R$ 2.902,84</td><td>9%</td></tr><tr><td>De R$ 2.902,85 a R$ 4.354,27</td><td>12%</td></tr><tr><td>De R$ 4.354,28 a R$ 8.475,55</td><td>14%</td></tr></tbody></table>
@@ -133,9 +178,9 @@ export const artigos = [
   {
     slug: 'salario-minimo-2027', titulo: 'Salário mínimo 2027: R$ 1.743 — valor por dia, por hora e quando começa',
     descricao: 'O salário mínimo de 2027 será de R$ 1.743, alta de R$ 122 (7,52%). Veja o valor por dia, por hora com o divisor 210, a insalubridade e quando o novo valor cai na conta.',
-    calculadora: 'valor-dia-hora', data: '2026-12-20',
+    calculadora: 'valor-dia-hora', data: '2026-12-21',
     html: `<p>O governo federal confirmou que o salário mínimo nacional será de <strong>R$ 1.743,00</strong> a partir de 1º de janeiro de 2027. São R$ 122 a mais que os R$ 1.621 de 2026, um reajuste de cerca de 7,52%: a inflação medida pelo INPC mais um ganho real de 2,5%, ligado ao crescimento do PIB de 2025.</p>
-<p><strong>Atenção:</strong> o valor é oficializado por decreto presidencial, previsto para antes do Natal de 2026. Esta página será revisada quando o decreto for publicado.</p>
+<p><strong>Atenção:</strong> o valor é oficializado por decreto presidencial. Segundo o Ministério do Planejamento, a publicação deve ocorrer por volta de 23 de dezembro de 2026, como no ano anterior. Esta página será revisada quando o decreto sair no Diário Oficial.</p>
 <h2>Valores derivados do salário mínimo de 2027</h2><table><tbody><tr><td>Por mês</td><td>R$ 1.743,00</td></tr><tr><td>Por dia (÷ 30)</td><td>R$ 58,10</td></tr><tr><td>Por hora, divisor 210 (jornada de 42 h)</td><td>R$ 8,30</td></tr><tr><td>Por hora, divisor 200 (a partir de 16/12/2027)</td><td>R$ 8,72</td></tr></tbody></table>
 <h2>Quando o novo valor chega ao bolso</h2><p>O novo piso vale para o trabalho feito a partir de 1º de janeiro de 2027. Quem recebe por mês vê o aumento no salário de janeiro, pago até o 5º dia útil de fevereiro.</p>
 <h2>O que muda com o mínimo de 2027</h2><ul><li><strong>Insalubridade:</strong> calculada em regra sobre o salário mínimo, passa a R$ 174,30 (grau mínimo, 10%), R$ 348,60 (médio, 20%) e R$ 697,20 (máximo, 40%).</li><li><strong>Seguro-desemprego:</strong> nenhuma parcela pode ser menor que o salário mínimo.</li><li><strong>Aposentadorias e benefícios do INSS:</strong> o piso acompanha o novo mínimo.</li><li><strong>Abono salarial PIS/Pasep:</strong> pago em 2027 com base no novo mínimo, até R$ 1.743. Veja o <a href="/artigos/abono-salarial-pis-pasep-2027/">calendário do abono 2027</a>.</li><li><strong>Tabelas do INSS e do IR:</strong> as faixas de 2027 dependem de atos próprios do governo. Até lá, as calculadoras deste site usam as tabelas de 2026.</li></ul>

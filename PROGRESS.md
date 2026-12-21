@@ -1,21 +1,23 @@
 # PROGRESS — meusdireitosclt.com.br
 
 ## Últimas execuções
-- 2026-12-20: novos artigos `abono-salarial-pis-pasep-2027` (calendário, limite R$ 2.874, tabela 1/12 com mínimo R$ 1.743) e `trabalhar-feriado-natal-ano-novo-paga-dobro` (Súmula 146 TST, 24/31 não são feriados, comércio Lei 10.101 art. 6º-A, 12x36, férias coletivas). Links cruzados: salário mínimo 2027 → abono; calculadoras férias/valor-dia/horas-extras → feriado; seguro-desemprego → abono.
+- 2026-12-21 (pedido do Vitor: auditoria + 2027 + aprender com top 10 do Google): corrigido estouro horizontal no celular nas calculadoras; campos de valor aceitam "2.500,00"; dicas nos campos; WhatsApp/copiar/imprimir no resultado; memória de cálculo (INSS faixa a faixa e IR) no salário líquido; nova calculadora /calculadora-inss/; bug do 13º na rescisão de dezembro (aviso projetado para o ano seguinte perdia o 13º do ano; agora soma e desconta a 1ª parcela); salário mínimo e ano dos títulos mudam sozinhos em 01/01/2027; aviso automático "INSS pela tabela 2026" em 2027; FGTS estimado inclui 1/3 de férias; hub /tabelas/; artigos feriados-2027 e quinto-dia-util-2027 (datas calculadas por código); sumário, fontes oficiais (Planalto), "Leia também" por tema, data real de atualização por página, sitemap com lastmod real, 404 noindex, og:image, schema Organization, "Sobre" com metodologia.
+- 2026-12-20: artigos abono-salarial-pis-pasep-2027 e trabalhar-feriado-natal-ano-novo-paga-dobro.
 
 ## Pendências (ordem)
-1. Decreto do salário mínimo 2027 (R$ 1.743) ainda NÃO publicado em 20/12/2026. Quando sair: trocar aviso no artigo `salario-minimo-2027` pelo nº do decreto + valores diário/horário oficiais; tirar "decreto ainda será publicado" do artigo do abono.
-2. A partir de 01/01/2027: mínimo 2026→2027 nas calculadoras (seguro-desemprego, insalubridade, padrões) e testes.
-3. Tabelas INSS/IRRF 2027 e seguro-desemprego 2027: só quando publicadas (portaria MPS/MF, geralmente jan).
-4. Jornada: 42 h/divisor 210 desde 16/12/2026; 40 h/divisor 200 a partir de 16/12/2027 (EC 141/2026).
+1. Decreto do mínimo 2027 (R$ 1.743): previsto ~23/12. Ao sair: nº do decreto e valores diário/horário oficiais no artigo salario-minimo-2027; tirar "decreto ainda será publicado" do artigo do abono.
+2. Portaria INSS 2027 (jan): trocar INSS_2026/TABELA_INSS_ANO em lib/calculations.js, tabelas em conteudo.js, /tabelas/ e criar artigo tabela-inss-2027. Idem seguro-desemprego 2027 (MTE, jan).
+3. Portaria MGI de feriados 2027: conferir pontos facultativos no artigo feriados-2027.
+4. Ao revisar calculadoras, atualizar CALC_REVISAO em scripts/build.mjs.
+5. Jornada: 40 h/divisor 200 a partir de 16/12/2027 (EC 141/2026).
 
-## Ideias priorizadas
-- Tabela INSS 2027 / IR 2027 (assim que publicadas) — alto volume em janeiro.
-- Seguro-desemprego 2027 (tabela nova em jan).
-- Férias coletivas: artigo próprio (regras, proporcional para quem tem < 12 meses).
-- Calendário de pagamento INSS janeiro 2027 / 5º dia útil de 2027.
-- Declaração IRPF 2027 (prazo, informe de rendimentos) — fev/mar.
-- Calculadora de abono salarial (meses + mínimo) — avaliar.
+## Ideias priorizadas (do estudo dos concorrentes)
+- Calculadoras que faltam: salário bruto (reverso), IRRF mensal, rescisão/férias de empregada doméstica, PJ x CLT, custo do funcionário, dias úteis, saque-aniversário FGTS, salário-família (conferir valores 2026/2027).
+- Exemplo resolvido em todas as calculadoras (já há em INSS e 13º); tabela "salário líquido de R$ X" para cauda longa.
+- Glossário trabalhista (TRCT, DSR, avos, aviso projetado).
+- Artigos: tabela INSS 2027, seguro-desemprego 2027, IRPF 2027 (prazo/informe), férias coletivas, licença-maternidade/paternidade.
 
-## Decisões do Vitor
-- Nenhuma pendente.
+## Decisões do Vitor (não feitas)
+- Ferramentas fora do tema (JSON, Base64, UUID, IMC, senha, conversores): manter indexadas ou "noindex"? Diluem o foco trabalhista do site.
+- Autor/revisor com nome e registro profissional melhora confiança (E-E-A-T); hoje "Equipe Meus Direitos CLT". Não usar dados do Vitor sem autorização.
+- Confirmar que o e-mail contato@meusdireitosclt.com.br recebe mensagens.

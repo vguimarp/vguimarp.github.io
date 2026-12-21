@@ -4,7 +4,7 @@ import { calculate, calculators } from '../lib/calculations.js';
 
 test('todas as ferramentas publicadas têm cálculo', async () => {
   const { tools } = await import('../data/tools.js');
-  assert.equal(tools.length, 39);
+  assert.equal(tools.length, 40);
   for (const tool of tools) assert.equal(typeof calculators[tool.slug], 'function', tool.slug);
 });
 
@@ -92,10 +92,10 @@ test('rescisão sem justa causa com aviso indenizado projeta avos', () => {
 });
 
 test('seguro-desemprego 2026, insalubridade e periculosidade', () => {
-  assert.match(calculate('seguro-desemprego',{salario1:3000,salario2:3000,salario3:3000,meses:20,solicitacao:1}),/2\.166,65[\s\S]*Número de parcelas: 4/);
-  assert.match(calculate('seguro-desemprego',{salario1:9000,salario2:9000,salario3:9000,meses:30,solicitacao:1}),/2\.518,65/);
-  assert.match(calculate('seguro-desemprego',{salario1:1621,salario2:1621,salario3:1621,meses:12,solicitacao:1}),/1\.621,00/);
-  assert.match(calculate('insalubridade',{grau:'maximo',base:'minimo'}),/648,40/);
+  assert.match(calculate('seguro-desemprego',{salario1:3000,salario2:3000,salario3:3000,meses:20,solicitacao:1,ref:'2026-12-20'}),/2\.166,65[\s\S]*Número de parcelas: 4/);
+  assert.match(calculate('seguro-desemprego',{salario1:9000,salario2:9000,salario3:9000,meses:30,solicitacao:1,ref:'2026-12-20'}),/2\.518,65/);
+  assert.match(calculate('seguro-desemprego',{salario1:1621,salario2:1621,salario3:1621,meses:12,solicitacao:1,ref:'2026-12-20'}),/1\.621,00/);
+  assert.match(calculate('insalubridade',{grau:'maximo',base:'minimo',ref:'2026-12-20'}),/648,40/);
   assert.match(calculate('periculosidade',{salario:3000}),/900,00/);
   assert.match(calculate('aviso-previo',{admissao:'2000-01-01',demissao:'2026-12-01'}),/Dias de aviso prévio: 90/);
 });
@@ -109,4 +109,26 @@ test('valor do dia e da hora: mínimo 2027 e divisor 210', () => {
   assert.match(calculate('valor-dia-hora',{base:'2026',divisor:'220'}),/7,37/);
   assert.match(calculate('valor-dia-hora',{base:'outro',salario:2100,divisor:'210'}),/Valor da hora \(salário ÷ 210\): R\$\s10,00/);
   assert.match(calculate('horas-extras',{salario:2100,horas50:10}),/Valor da hora normal: R\$\s10,00/);
+});
+
+test('salário mínimo 2027 a partir de 01/01/2027 (seguro-desemprego e insalubridade)', () => {
+  assert.match(calculate('seguro-desemprego',{salario1:1621,salario2:1621,salario3:1621,meses:12,solicitacao:1,ref:'2027-01-02'}),/Valor de cada parcela: R\$\s1\.743,00/);
+  assert.match(calculate('insalubridade',{grau:'maximo',base:'minimo',ref:'2027-01-01'}),/697,20/);
+  assert.match(calculate('insalubridade',{grau:'minimo',base:'minimo',ref:'2026-12-31'}),/162,10/);
+});
+
+test('calculadora de INSS com memória de cálculo', () => {
+  const r = calculate('inss', { salario: 3000, ref: '2026-12-20' });
+  assert.match(r, /Desconto do INSS: -R\$\s248,60/);
+  assert.match(r, /× 12%: R\$\s11,66/);
+  assert.match(calculate('salario-liquido', { salario: 3000, ref: '2026-12-20' }), /Base de cálculo do IR/);
+});
+
+test('rescisão em dezembro: 13º do ano + projeção do aviso no ano seguinte, menos a 1ª parcela', () => {
+  const base = { salario: 2500, admissao: '2024-03-10', motivo: 'sem_justa', aviso: 'indenizado', vencidas: '0', adicional: 'nenhum', dataBase: 'nao' };
+  const r = calculate('rescisao', { ...base, demissao: '2026-12-15' });
+  assert.match(r, /13º de 2026 \(12\/12\): R\$\s2\.500,00/);
+  assert.match(r, /13º de 2027 pela projeção do aviso \(1\/12\): R\$\s208,33/);
+  assert.match(r, /1ª parcela do 13º já recebida em novembro \(estimada\): -R\$\s1\.250,00/);
+  assert.match(calculate('rescisao', { ...base, demissao: '2026-12-22', aviso: 'trabalhado' }), /13º de 2026: já pago até 20\/12/);
 });

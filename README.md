@@ -1,6 +1,6 @@
-# Utiliza BR
+# Meus Direitos CLT (meusdireitosclt.com.br)
 
-Portal brasileiro estático com 27 ferramentas gratuitas que executam no navegador. Não exige cadastro, banco de dados ou APIs externas.
+Site estático de calculadoras trabalhistas (CLT) e guias, em pt-BR. Os cálculos rodam no navegador; sem cadastro nem banco de dados.
 
 ## Desenvolvimento
 
@@ -22,4 +22,4 @@ O build publicável é criado em `dist/`. Defina `SITE_URL=https://seu-dominio` 
 - `tests/`: testes determinísticos das regras.
 - `docs/catalogo-120.csv`: matriz priorizada das 120 candidatas.
 
-Sem cookies, rastreamento ou envio dos valores digitados. Os espaços de publicidade são apenas reservas visuais; anúncios não estão ativados.
+Sem cookies, rastreamento ou envio dos valores digitados. Monetização: Google AdSense (anúncios automáticos). Imagem de compartilhamento em static/og.png.

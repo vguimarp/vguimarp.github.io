@@ -50,6 +50,18 @@ export const conteudo = {
     artigos: ['quanto-recebo-de-13-salario', 'tabela-inss-2026', 'tabela-imposto-de-renda-2026']
   },
 
+  inss: {
+    intro: 'Digite o salário bruto para ver quanto o INSS desconta, com a conta de cada faixa da tabela progressiva e a alíquota que você paga de verdade.',
+    secoes: [
+      { h: 'Tabela do INSS 2026 para empregados', html: `<table><thead><tr><th>Faixa de salário</th><th>Alíquota</th></tr></thead><tbody><tr><td>Até R$ 1.621,00</td><td>7,5%</td></tr><tr><td>De R$ 1.621,01 a R$ 2.902,84</td><td>9%</td></tr><tr><td>De R$ 2.902,85 a R$ 4.354,27</td><td>12%</td></tr><tr><td>De R$ 4.354,28 a R$ 8.475,55</td><td>14%</td></tr></tbody></table><p>Vale para empregados com carteira, domésticos e trabalhadores avulsos (Portaria Interministerial MPS/MF nº 13/2026). Acima do teto de R$ 8.475,55 o desconto não aumenta: fica em R$ 988,09.</p>` },
+      { h: 'Exemplo resolvido: salário de R$ 3.000', html: `<p>O INSS é <strong>progressivo</strong>: cada alíquota vale só para a parte do salário dentro da faixa.</p><ol><li>Primeira faixa: R$ 1.621,00 × 7,5% = <strong>R$ 121,57</strong></li><li>Segunda faixa: (R$ 2.902,84 − R$ 1.621,00) × 9% = <strong>R$ 115,37</strong></li><li>Terceira faixa: (R$ 3.000,00 − R$ 2.902,84) × 12% = <strong>R$ 11,66</strong></li><li>Total: <strong>R$ 248,60</strong>, ou 8,29% do salário (alíquota efetiva).</li></ol><p>Por isso é errado multiplicar o salário inteiro por 12%: o desconto seria R$ 360, mais que o devido.</p>` },
+      { h: 'O que entra na base do INSS', html: `<ul><li><strong>Entram:</strong> salário, horas extras, adicional noturno, insalubridade, periculosidade, comissões, DSR sobre variáveis, férias gozadas com 1/3 e 13º (calculado separado).</li><li><strong>Não entram:</strong> vale-transporte, vale-refeição e alimentação, abono de férias (venda de 10 dias), férias indenizadas na rescisão e o aviso prévio indenizado, conforme a jurisprudência do STJ e o entendimento da Receita.</li></ul><p>O desconto do INSS também reduz a base do Imposto de Renda. Para ver o líquido completo, use a <a href="/calculadora-salario-liquido/">calculadora de salário líquido</a>.</p>` },
+      { h: 'E a tabela do INSS de 2027?', html: `<p>A tabela muda todo ano em janeiro, por portaria dos Ministérios da Previdência e da Fazenda: a primeira faixa acompanha o novo salário mínimo (R$ 1.743 em 2027) e as demais são corrigidas pela inflação (INPC). Até a publicação, esta calculadora usa a tabela de 2026 e avisa no resultado.</p>` }
+    ],
+    faq: [['Quanto desconta de INSS quem ganha um salário mínimo?', 'Em 2026, 7,5% de R$ 1.621,00: R$ 121,57.'], ['Qual o desconto máximo do INSS em 2026?', 'R$ 988,09, para salários a partir do teto de R$ 8.475,55.'], ['O INSS é calculado sobre o salário inteiro na alíquota da faixa?', 'Não. Cada alíquota incide só sobre a parte do salário dentro da faixa. Por isso a alíquota efetiva é menor que a nominal.'], ['Vale-transporte entra no cálculo do INSS?', 'Não. O vale-transporte não é salário e não tem desconto de INSS. O desconto de até 6% do VT é outro, feito pela empresa.']],
+    artigos: ['tabela-inss-2026', 'tabela-imposto-de-renda-2026', 'quinto-dia-util-2027']
+  },
+
   'salario-liquido': {
     intro: 'Informe seu salário bruto para ver o salário líquido de 2026, já com a nova regra do Imposto de Renda: isenção para quem ganha até R$ 5.000 e redução do imposto até R$ 7.350.',
     secoes: [

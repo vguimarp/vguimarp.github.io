@@ -23,8 +23,10 @@ function inputFor(field) {
   } else if (field.type === 'textarea') {
     input = document.createElement('textarea'); input.rows = 6; input.placeholder = field.placeholder || '';
   } else {
-    input = document.createElement('input'); input.type = field.type;
-    if (field.type === 'number') { input.step = 'any'; input.inputMode = 'decimal'; }
+    input = document.createElement('input');
+    // Campo de texto com teclado numérico: aceita "2.500,00", "2500,50" ou "2500.50".
+    if (field.type === 'number') { input.type = 'text'; input.inputMode = 'decimal'; input.autocomplete = 'off'; input.placeholder = /\(R\$\)/.test(field.label) ? 'Ex.: 2.500,00' : ''; }
+    else input.type = field.type;
   }
   input.id = `field-${field.id}`; input.name = field.id; input.required = !field.optional;
   return input;
@@ -49,6 +51,21 @@ function renderResult(box, text) {
   box.append(table);
 }
 
+function shareBox(result, tool) {
+  const wrap = document.createElement('div'); wrap.className = 'share';
+  const url = location.origin + location.pathname;
+  const msg = `Fiz a conta no ${tool.name} (grátis, sem cadastro): ${url}`;
+  const wa = document.createElement('a'); wa.className = 'share-wa'; wa.target = '_blank'; wa.rel = 'noopener';
+  wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`; wa.textContent = 'Enviar no WhatsApp';
+  const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'share-copy'; copy.textContent = 'Copiar resultado';
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(`${tool.name}\n${result.innerText}\n${url}`); copy.textContent = 'Copiado!'; } catch { copy.textContent = 'Não foi possível copiar'; }
+  });
+  const print = document.createElement('button'); print.type = 'button'; print.className = 'share-copy'; print.textContent = 'Imprimir / PDF';
+  print.addEventListener('click', () => window.print());
+  wrap.append(wa, copy, print); result.append(wrap);
+}
+
 function renderTool() {
   const root = $('tool-root');
   if (!root) return;
@@ -61,7 +78,10 @@ function renderTool() {
     if (field.type === 'textarea') label.className = 'full';
     const t = document.createElement('span');
     t.textContent = `${field.label}${field.optional ? ' (opcional)' : ''}`;
-    label.append(t, inputFor(field)); fields.append(label);
+    const input = inputFor(field);
+    label.append(t, input);
+    if (field.hint) { const h = document.createElement('small'); h.className = 'hint'; h.id = `hint-${field.id}`; h.textContent = field.hint; input.setAttribute('aria-describedby', h.id); label.append(h); }
+    fields.append(label);
   }
   const button = document.createElement('button');
   button.className = 'primary'; button.type = 'submit';
@@ -80,6 +100,7 @@ function renderTool() {
       result.className = 'result error';
     }
     result.hidden = false; result.focus();
+    if (result.className === 'result success' && tool.category === 'Trabalhista') shareBox(result, tool);
   });
 }
 
