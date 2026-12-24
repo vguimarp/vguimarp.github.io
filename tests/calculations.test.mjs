@@ -4,7 +4,7 @@ import { calculate, calculators } from '../lib/calculations.js';
 
 test('todas as ferramentas publicadas têm cálculo', async () => {
   const { tools } = await import('../data/tools.js');
-  assert.equal(tools.length, 42);
+  assert.equal(tools.length, 43);
   for (const tool of tools) assert.equal(typeof calculators[tool.slug], 'function', tool.slug);
 });
 
@@ -141,4 +141,15 @@ test('rescisão de doméstica (LC 150) e salário bruto reverso', () => {
   assert.doesNotMatch(sj, /Multa rescisória \(40%\)/);
   assert.match(calculate('rescisao-domestica', { ...base, motivo: 'pedido', aviso: 'trabalhado' }), /Voltam para o empregador/);
   assert.match(calculate('salario-bruto', { liquido: 5000 }), /Salário líquido resultante: R\$\s5\.000,0[01]/);
+});
+
+test('calculadora de Imposto de Renda (IRRF) com isenção, redução e deduções', () => {
+  assert.match(calculate('irrf', { salario: 5000, ref: '2026-12-20' }), /IRRF devido: R\$\s0,00/);
+  const r = calculate('irrf', { salario: 6000, ref: '2026-12-20' });
+  assert.match(r, /Imposto pela tabela progressiva: R\$\s564,85/);
+  assert.match(r, /Redução: -R\$\s179,75/);
+  assert.match(r, /IRRF devido: R\$\s385,10/);
+  assert.match(calculate('irrf', { salario: 7000, dependentes: 2, ref: '2026-12-20' }), /IRRF devido: R\$\s650,48/);
+  assert.match(calculate('irrf', { salario: 10000, ref: '2026-12-20' }), /IRRF devido: R\$\s1\.569,55/);
+  assert.match(calculate('irrf', { salario: 6000, dependentes: 1, pensao: 500, ref: '2026-12-20' }), /IRRF devido: R\$\s195,47/);
 });

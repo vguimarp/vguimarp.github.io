@@ -20,9 +20,11 @@ const LEIS = {
   seguro: ['Lei 7.998/1990 (seguro-desemprego e abono)', 'https://www.planalto.gov.br/ccivil_03/leis/l7998.htm'],
   decimo: ['Lei 4.090/1962 (13º salário)', 'https://www.planalto.gov.br/ccivil_03/leis/l4090.htm'],
   dsr: ['Lei 605/1949 (repouso semanal e feriados)', 'https://www.planalto.gov.br/ccivil_03/leis/l0605.htm'],
-  dom: ['Lei Complementar 150/2015 (emprego doméstico)', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm']
+  dom: ['Lei Complementar 150/2015 (emprego doméstico)', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm'],
+  ir: ['Lei 15.270/2025 (isenção do IR até R$ 5 mil)', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm'],
+  ir9250: ['Lei 9.250/1995 (deduções do IR)', 'https://www.planalto.gov.br/ccivil_03/leis/l9250.htm']
 };
-const FONTES_CALC = { rescisao: ['clt', 'fgts', 'aviso', 'decimo'], ferias: ['clt', 'cf'], 'decimo-terceiro': ['decimo', 'clt'], 'salario-liquido': ['clt'], inss: ['cf'], 'rescisao-domestica': ['dom', 'aviso', 'decimo'], 'salario-bruto': ['clt'], 'valor-dia-hora': ['clt', 'cf'], 'horas-extras': ['clt', 'cf', 'dsr'], fgts: ['fgts'], 'seguro-desemprego': ['seguro'], 'aviso-previo': ['aviso', 'clt'], insalubridade: ['clt'], periculosidade: ['clt'], 'adicional-noturno': ['clt'] };
+const FONTES_CALC = { rescisao: ['clt', 'fgts', 'aviso', 'decimo'], ferias: ['clt', 'cf'], 'decimo-terceiro': ['decimo', 'clt'], 'salario-liquido': ['clt'], inss: ['cf'], irrf: ['ir', 'ir9250'], 'rescisao-domestica': ['dom', 'aviso', 'decimo'], 'salario-bruto': ['clt'], 'valor-dia-hora': ['clt', 'cf'], 'horas-extras': ['clt', 'cf', 'dsr'], fgts: ['fgts'], 'seguro-desemprego': ['seguro'], 'aviso-previo': ['aviso', 'clt'], insalubridade: ['clt'], periculosidade: ['clt'], 'adicional-noturno': ['clt'] };
 const fontesHtml = keys => `<p class="fontes"><strong>Fontes oficiais:</strong> ${keys.map(k => `<a href="${LEIS[k][1]}" rel="noopener" target="_blank">${LEIS[k][0]}</a>`).join(' · ')}.</p>`;
 const OG = '/og.png';
 const slugify = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -70,7 +72,8 @@ const groups = {
   'Salário e descontos': {
     'salario-liquido': ['Veja quanto sobra depois dos descontos.', 'holerite contracheque quanto vou receber imposto de renda irrf'],
     'salario-bruto': ['Parta do líquido desejado para encontrar o bruto.', 'inverso reverso holerite'],
-    inss: ['Confira o desconto por faixa de contribuição.', 'previdência holerite desconto salário']
+    inss: ['Confira o desconto por faixa de contribuição.', 'previdência holerite desconto salário'],
+    irrf: ['Veja o IR retido, a isenção até R$ 5 mil e a redução.', 'imposto de renda irrf leão retido na fonte isenção 5 mil dependentes pensão']
   },
   'Férias e 13º': {
     ferias: ['Inclua o terço de férias e os dias vendidos.', 'vender abono pecuniário descanso'],
@@ -94,6 +97,7 @@ const paths = {
   'salario-liquido':'M20 8H5a2 2 0 0 1 0-4h13v4 M3 6v12a2 2 0 0 0 2 2h15V8 M21 12h-5a2 2 0 0 0 0 4h5z',
   'salario-bruto':'M3 19h18 M5 15l5-5 4 4 6-8 M14 6h6v6',
   inss:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5',
+  irrf:'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6 M9 16h3',
   'horas-extras':'M21 12a9 9 0 1 1-9-9 M12 7v5l3 2 M19 2v6 M16 5h6',
   'valor-dia-hora':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2',
   'aviso-previo':'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M9 15l2 2 4-4',
