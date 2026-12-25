@@ -142,3 +142,5 @@ html{scroll-padding-top:10px}.preview{padding:18px}.preview h2{font-size:20px;ma
 .guides a{overflow-wrap:anywhere}.intro h1{font-size:clamp(32px,10vw,40px)}
 }
 @media(prefers-reduced-motion:reduce){.tool-card:hover{transform:none}}
+.toc{display:block}
+.prose th,.prose td{overflow-wrap:normal;word-break:normal}

@@ -1,6 +1,7 @@
 # PROGRESS — meusdireitosclt.com.br
 
 ## Últimas execuções
+- 2026-12-24 (noite, pedido do Vitor: mais visitas): nova página /artigos/valor-do-dia-trabalhado-salario-minimo/ (tabela 1 a 30 dias); reforçadas as duas de pedido de demissão, que tinham muitas aparições e zero cliques (tabelas, exemplos, comparação). Próximo: conferir cliques/posição no Search Console a partir de 04/01 e reforçar do mesmo jeito multa-40-fgts, prazo-pagamento-rescisao, direitos-demissao-sem-justa-causa.
 - 2026-12-24 (noite): corrigido erro na rescisão: quando o aviso projetado completava o ano aquisitivo, as férias proporcionais zeravam (agora 12/12 + avos novos; teste incluído). AdSense recusou o site em 24/12 (motivo só no painel). Criada oferta paga desligada: preencher `checkout` em data/oferta.js liga a página /kit-conferencia-rescisao/ e o bloco na calculadora de rescisão. NÃO ligar sem aprovação do Vitor.
 - 2026-12-24: Decreto 13.219/2026 (DOU extra de 23/12) incorporado: artigo salario-minimo-2027 com nº do decreto e valores oficiais (dia R$ 58,10; hora R$ 8,30 até 15/12/2027 e R$ 8,72 a partir de 16/12/2027); abono 2027 atualizado. Nova calculadora /calculadora-imposto-de-renda-salario/ (IRRF passo a passo, dependentes, pensão, previdência complementar), ligada a tabela-imposto-de-renda-2026 e salário líquido.
 - 2026-12-21 (tarde): artigos /artigos/ferias-coletivas-fim-de-ano/ e /artigos/13-salario-atrasado-nao-pago/, com links a partir de feriado-natal, 13º proporcional e tabela de prazos (/tabelas/). Decreto do mínimo 2027 ainda não publicado (busca às 15h20).
