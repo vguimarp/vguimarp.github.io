@@ -153,3 +153,10 @@ test('calculadora de Imposto de Renda (IRRF) com isenção, redução e deduçõ
   assert.match(calculate('irrf', { salario: 10000, ref: '2026-12-20' }), /IRRF devido: R\$\s1\.569,55/);
   assert.match(calculate('irrf', { salario: 6000, dependentes: 1, pensao: 500, ref: '2026-12-20' }), /IRRF devido: R\$\s195,47/);
 });
+
+test('rescisão: aviso projetado que completa o ano aquisitivo não zera as férias', () => {
+  const r = demissao => calculate('rescisao', { salario: 3000, admissao: '2026-01-10', demissao, motivo: 'sem_justa', aviso: 'indenizado', vencidas: 'nao', adicional: 'nenhum', dataBase: 'nao' });
+  assert.match(r('2026-12-05'), /Férias proporcionais \(12\/12\)/);
+  assert.match(r('2026-12-15'), /Férias proporcionais \(12\/12\)/);
+  assert.match(r('2027-01-05'), /Férias proporcionais \(13\/12\)/);
+});

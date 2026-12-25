@@ -4,12 +4,15 @@ import { tools, cltTools, extraTools, toolPath, ANO } from '../data/tools.js';
 import { minimoVigente, money, TABELA_INSS_ANO } from '../lib/calculations.js';
 import { conteudo } from '../data/conteudo.js';
 import { artigos } from '../data/artigos.js';
+import { oferta } from '../data/oferta.js';
+
+const CHECKOUT = process.env.OFERTA_CHECKOUT || oferta.checkout;
 
 const dist = new URL('../dist/', import.meta.url);
 const origin = process.env.SITE_URL || 'https://meusdireitosclt.com.br';
 const SITE = 'Meus Direitos CLT';
 // Data da última revisão do conteúdo e das regras das calculadoras (mude ao revisar).
-const CALC_REVISAO = '2026-12-21';
+const CALC_REVISAO = '2026-12-24';
 const dataBR = iso => iso.split('-').reverse().join('/');
 const REGRAS = `INSS: tabela ${TABELA_INSS_ANO} · IR: Lei 15.270/2025 (isenção até R$ 5 mil) · salário mínimo ${money(minimoVigente())}`;
 const LEIS = {
@@ -156,7 +159,7 @@ for (const t of tools) {
     .sort((a,b) => Number(topics.get(b.slug)?.group === topics.get(t.slug)?.group) - Number(topics.get(a.slug)?.group === topics.get(t.slug)?.group)).slice(0, 6);
   const relArt = (c?.artigos || []).map(artigoBy).filter(Boolean);
   const crumbs = [['Início', '/'], [isClt ? 'Calculadoras trabalhistas' : 'Ferramentas', isClt ? '/#calculadoras' : '/#'], [t.short || t.name, path]];
-  const body = `<main id="conteudo" class="wrap page"><nav class="breadcrumbs" aria-label="Trilha"><a href="/">Início</a> › <a href="${crumbs[1][1]}">${crumbs[1][0]}</a> › ${esc(t.short || t.name)}</nav><div class="layout"><div class="main-col"><header class="page-head"><span class="tool-icon big" aria-hidden="true">${isClt ? glyph(t.slug) : t.icon}</span><div><h1>${esc(t.name)}</h1><p class="lead">${esc(c?.intro || t.summary)}</p>${isClt ? `<p class="updated">Revisado em ${dataBR(CALC_REVISAO)} · ${REGRAS}</p>` : ''}</div></header><section id="tool-root" class="panel" data-tool="${t.slug}"><form id="tool-form" novalidate></form><noscript>Ative o JavaScript para calcular. <a href="/tabelas/">Consultar tabelas e prazos</a></noscript><div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div><p class="note">${esc(t.example)}</p></section><div class="ad-slot" aria-hidden="true"></div>${c ? `<article class="prose">${c.secoes.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}${FONTES_CALC[t.slug] ? fontesHtml(FONTES_CALC[t.slug]) : ''}</article>${faqHtml(c.faq)}` : ''}</div><aside class="side">${relArt.length ? `<div class="side-card"><h2>Leia também</h2>${relArt.map(a => `<a href="/artigos/${a.slug}/">${esc(a.titulo)}</a>`).join('')}</div>` : ''}<div class="side-card"><h2>${isClt ? 'Outras calculadoras' : 'Relacionadas'}</h2>${related.map(x => `<a href="${toolPath(x)}">${esc(x.short || x.name)}</a>`).join('')}</div><div class="side-card warn"><h2>Atenção</h2><p>O resultado é uma estimativa. Convenções coletivas, médias de variáveis e faltas podem alterar os valores. Confira o seu holerite e o TRCT.</p></div></aside></div></main>`;
+  const body = `<main id="conteudo" class="wrap page"><nav class="breadcrumbs" aria-label="Trilha"><a href="/">Início</a> › <a href="${crumbs[1][1]}">${crumbs[1][0]}</a> › ${esc(t.short || t.name)}</nav><div class="layout"><div class="main-col"><header class="page-head"><span class="tool-icon big" aria-hidden="true">${isClt ? glyph(t.slug) : t.icon}</span><div><h1>${esc(t.name)}</h1><p class="lead">${esc(c?.intro || t.summary)}</p>${isClt ? `<p class="updated">Revisado em ${dataBR(CALC_REVISAO)} · ${REGRAS}</p>` : ''}</div></header><section id="tool-root" class="panel" data-tool="${t.slug}"><form id="tool-form" novalidate></form><noscript>Ative o JavaScript para calcular. <a href="/tabelas/">Consultar tabelas e prazos</a></noscript><div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div><p class="note">${esc(t.example)}</p></section>${CHECKOUT && t.slug === 'rescisao' ? `<aside class="panel"><h2>Já recebeu o termo de rescisão?</h2><p>Compare cada valor com o que a lei prevê e use modelos de carta prontos para cobrar a diferença.</p><a class="cta" href="${oferta.path}">Ver o ${oferta.nome} (R$ ${oferta.preco})</a></aside>` : ''}<div class="ad-slot" aria-hidden="true"></div>${c ? `<article class="prose">${c.secoes.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}${FONTES_CALC[t.slug] ? fontesHtml(FONTES_CALC[t.slug]) : ''}</article>${faqHtml(c.faq)}` : ''}</div><aside class="side">${relArt.length ? `<div class="side-card"><h2>Leia também</h2>${relArt.map(a => `<a href="/artigos/${a.slug}/">${esc(a.titulo)}</a>`).join('')}</div>` : ''}<div class="side-card"><h2>${isClt ? 'Outras calculadoras' : 'Relacionadas'}</h2>${related.map(x => `<a href="${toolPath(x)}">${esc(x.short || x.name)}</a>`).join('')}</div><div class="side-card warn"><h2>Atenção</h2><p>O resultado é uma estimativa. Convenções coletivas, médias de variáveis e faltas podem alterar os valores. Confira o seu holerite e o TRCT.</p></div></aside></div></main>`;
   const schema = ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, description: t.summary, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, url: origin + path }) + crumbsLd(crumbs) + faqLd(c?.faq);
   // Ferramentas fora do tema trabalhista: continuam no ar, mas fora do Google (noindex) para manter o foco do site.
   await page(path, shell({ title: `${t.title || t.name + ' grátis'} | ${SITE}`, description: t.summary, path, schema, body, robots: isClt ? '' : 'noindex, follow' }), isClt ? CALC_REVISAO : '2026-10-10', isClt);
@@ -183,6 +186,20 @@ for (const a of artigos) {
 <h2>Prazos que todo trabalhador deve saber</h2><table><thead><tr><th>Prazo</th><th>Regra</th><th></th></tr></thead><tbody>${linha('Pagamento do salário', 'Até o 5º dia útil do mês seguinte', '/artigos/quinto-dia-util-2027/')}${linha('Pagamento da rescisão', 'Até 10 dias após o fim do contrato', '/artigos/prazo-pagamento-rescisao/')}${linha('Pedido do seguro-desemprego', 'Do 7º ao 120º dia após a demissão', '/artigos/seguro-desemprego-2026/')}${linha('13º salário', '1ª parcela até 30/11; 2ª até 20/12', '/artigos/13-salario-atrasado-nao-pago/')}${linha('Aviso prévio', '30 dias + 3 por ano completo, até 90 dias', '/calculadora-aviso-previo/')}${linha('Feriados nacionais 2027', '10 feriados; Carnaval e Corpus Christi são pontos facultativos', '/artigos/feriados-2027/')}${linha('Ação trabalhista', 'Até 2 anos após a saída, cobrando os últimos 5 anos', '/artigos/direitos-demissao-sem-justa-causa/')}</tbody></table>
 <p>As tabelas de INSS e seguro-desemprego de 2027 são publicadas pelo governo em janeiro. Esta página é atualizada assim que saem.</p>${fontesHtml(['clt', 'cf', 'fgts', 'seguro'])}</article></main>`;
   await page('/tabelas/', shell({ title: `Tabelas Trabalhistas ${ANO}: salário mínimo, INSS, IR, seguro-desemprego e prazos | ${SITE}`, description: 'Salário mínimo 2026 e 2027, tabela do INSS, Imposto de Renda, seguro-desemprego, abono PIS, jornada de 42 horas e os prazos da CLT em uma só página.', path: '/tabelas/', body, schema: crumbsLd([['Início', '/'], ['Tabelas e prazos', '/tabelas/']]) }));
+}
+
+// Oferta paga (só existe quando há link de pagamento)
+if (CHECKOUT) {
+  const cta = `<p><a class="cta" href="${esc(CHECKOUT)}" rel="noopener">Comprar por R$ ${oferta.preco}</a></p>`;
+  const faq = [
+    ['Preciso pagar para calcular a rescisão?', 'Não. A calculadora do site continua gratuita. O kit serve para comparar o cálculo com o termo que a empresa entregou e cobrar por escrito.'],
+    ['Como recebo?', 'Os arquivos são liberados pela plataforma de pagamento depois que a compra é aprovada.'],
+    ['Em que programa abre?', 'A planilha abre no Excel e no Google Planilhas. As cartas abrem no Word e no Google Docs. O guia é um PDF.'],
+    ['E se eu não gostar?', 'Você pode pedir o reembolso em até 7 dias pela própria plataforma de pagamento.'],
+    ['O kit substitui um advogado?', 'Não. É um material informativo, com regras gerais da CLT. Ele não garante valores nem analisa o seu caso.']
+  ];
+  const body = `<main id="conteudo" class="wrap page"><article class="prose narrow article"><h1>Confira se a sua rescisão veio certa</h1><p class="lead">Você digita os valores do termo de rescisão e a planilha mostra, verba por verba, onde há diferença para o que a lei prevê.</p>${cta}<h2>O que vem no kit</h2><ul><li><strong>Planilha de conferência:</strong> calcula saldo, aviso, 13º, férias, INSS, Imposto de Renda e multa do FGTS, e compara com o seu TRCT.</li><li><strong>8 modelos de carta:</strong> rescisão atrasada, correção de valores, documentos, FGTS não depositado, 13º atrasado, dois pedidos de demissão e proposta de acordo.</li><li><strong>Guia em 5 passos:</strong> os erros mais comuns, os prazos e a quem recorrer.</li></ul><h2>Para quem não serve</h2><p>O kit não cobre contrato de experiência encerrado antes do prazo, emprego doméstico, estabilidade nem regras da sua convenção coletiva.</p>${cta}${faqHtml(faq)}</article></main>`;
+  await page(oferta.path, shell({ title: `${oferta.nome}: planilha, cartas e guia | ${SITE}`, description: 'Compare o seu termo de rescisão com o que a CLT prevê. Planilha, 8 modelos de carta e guia em 5 passos.', path: oferta.path, body }));
 }
 
 // Institucionais
